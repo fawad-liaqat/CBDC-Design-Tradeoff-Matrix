@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBDC Design Tradeoff Matrix — SBP Digital Rupee vs. Global Pilots</title>
+<style>
+  :root {
+    --bg: #fafafa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --green: #059669;
+    --red: #dc2626;
+    --amber: #d97706;
+    --blue: #2563eb;
+    --purple: #7c3aed;
+    --teal: #0d9488;
+    --highlight: rgba(37,99,235,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 0;
+  }
+
+  /* === SCROLL PROGRESS BAR === */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--accent);
+    z-index: 1000;
+    transition: width 0.1s linear;
+    width: 0%;
+  }
+
+  /* === HEADER === */
+  .header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: white;
+    padding: 3rem 2rem 1.5rem;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .header p {
+    color: #94a3b8;
+    font-size: 1rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .header .meta {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: #64748b;
+  }
+
+  /* === TAB NAVIGATION === */
+  .tab-nav-wrapper {
+    background: #0f172a;
+    padding: 0 2rem 1rem;
+    position: sticky;
+    top: 3px;
+    z-index: 99;
+    border-bottom: 1px solid #1e293b;
+  }
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 0.7rem 1.25rem;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+  .tab-btn:hover { color: #94a3b8; }
+  .tab-btn.active {
+    color: white;
+    border-bottom-color: var(--accent);
+  }
+  .tab-btn .tab-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #334155;
+    color: #94a3b8;
+    font-size: 0.7rem;
+    margin-right: 0.4rem;
+    transition: all 0.2s ease;
+  }
+  .tab-btn.active .tab-num {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* === CBDC FILTER BAR === */
+  .filter-bar-wrapper {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 2rem;
+    position: sticky;
+    top: 51px;
+    z-index: 98;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .filter-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-right: 0.25rem;
+  }
+  .filter-pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .filter-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-pill.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  .filter-pill.clear-btn {
+    color: var(--muted);
+    font-size: 0.75rem;
+    border: none;
+    padding: 4px 8px;
+  }
+  .filter-pill.clear-btn:hover { color: var(--red); }
+
+  /* === CONTAINER === */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  /* === DIMENSION SECTIONS (tab panels) === */
+  .dimension-section {
+    display: none;
+    animation: fadeSlideIn 0.35s ease;
+  }
+  .dimension-section.active { display: block; }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .dimension-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .dimension-num {
+    background: var(--accent);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* === TABLE === */
+  .table-wrapper {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 1rem;
+  }
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+  }
+  .matrix-table th {
+    background: #f1f5f9;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .matrix-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    vertical-align: top;
+    transition: background 0.2s ease;
+  }
+  .matrix-table tr:last-child td { border-bottom: none; }
+  .matrix-table tbody tr { cursor: default; }
+  .matrix-table tbody tr:hover { background: #f8fafc; }
+  .matrix-table tbody tr.highlighted { background: var(--highlight); }
+  .matrix-table tbody tr.dimmed { opacity: 0.35; }
+
+  /* Row entrance animation */
+  .matrix-table tbody tr {
+    animation: rowFadeIn 0.25s ease both;
+  }
+  .matrix-table tbody tr:nth-child(1) { animation-delay: 0.04s; }
+  .matrix-table tbody tr:nth-child(2) { animation-delay: 0.08s; }
+  .matrix-table tbody tr:nth-child(3) { animation-delay: 0.12s; }
+  .matrix-table tbody tr:nth-child(4) { animation-delay: 0.16s; }
+  .matrix-table tbody tr:nth-child(5) { animation-delay: 0.20s; }
+  .matrix-table tbody tr:nth-child(6) { animation-delay: 0.24s; }
+  @keyframes rowFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .cbdc-name {
+    font-weight: 600;
+    white-space: nowrap;
+    min-width: 120px;
+  }
+
+  /* === TAGS === */
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin: 2px 2px;
+  }
+  .tag-blue { background: #dbeafe; color: #1d4ed8; }
+  .tag-green { background: #d1fae5; color: #065f46; }
+  .tag-red { background: #fee2e2; color: #991b1b; }
+  .tag-amber { background: #fef3c7; color: #92400e; }
+  .tag-purple { background: #ede9fe; color: #5b21b6; }
+  .tag-teal { background: #ccfbf1; color: #134e4a; }
+  .tag-gray { background: #f1f5f9; color: #475569; }
+
+  /* === GAP FLAG with pulse === */
+  .gap-flag {
+    background: #fef2f2;
+    border: 1px dashed #fca5a5;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.8rem;
+    color: #991b1b;
+    animation: gapPulse 2s ease-in-out 0.5s 2;
+  }
+  @keyframes gapPulse {
+    0%, 100% { background: #fef2f2; }
+    50% { background: #fee2e2; box-shadow: 0 0 0 2px rgba(252,165,165,0.3); }
+  }
+
+  /* === FOOTNOTE TOOLTIPS === */
+  sup {
+    color: var(--accent);
+    font-weight: 600;
+    cursor: help;
+    position: relative;
+  }
+  sup .fn-tooltip {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.4;
+    width: 320px;
+    max-width: 90vw;
+    z-index: 200;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    pointer-events: none;
+    white-space: normal;
+  }
+  sup .fn-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #1e293b;
+  }
+  sup:hover .fn-tooltip { display: block; }
+
+  /* === COLLAPSIBLE COMMENTARY === */
+  .commentary {
+    background: #f8fafc;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem;
+    color: #334155;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .commentary-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  .commentary-toggle:hover { background: #f1f5f9; }
+  .commentary-toggle strong { color: var(--text); }
+  .commentary-chevron {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+  .commentary-chevron svg { display: block; }
+  .commentary.open .commentary-chevron { transform: rotate(90deg); }
+  .commentary-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 1.25rem;
+  }
+  .commentary.open .commentary-body {
+    max-height: 500px;
+    padding: 0 1.25rem 1rem;
+  }
+  .commentary-preview {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-left: auto;
+    max-width: 50%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .commentary.open .commentary-preview { display: none; }
+
+  /* === LESSONS SECTION === */
+  .lessons-section {
+    display: none;
+    animation: fadeSlideIn 0.35s ease;
+  }
+  .lessons-section.active { display: block; }
+  .lessons-section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  .lesson-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+  }
+  .lesson-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .lesson-toggle {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    gap: 0.75rem;
+  }
+  .lesson-toggle:hover { background: #fafafa; }
+  .lesson-toggle h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    flex: 1;
+  }
+  .lesson-chevron {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+  .lesson-chevron svg { display: block; }
+  .lesson-card.open .lesson-chevron { transform: rotate(90deg); }
+  .lesson-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .lesson-card.open .lesson-body { max-height: 600px; }
+  .lesson-body-inner {
+    padding: 0 1.5rem 1.25rem;
+  }
+  .lesson-body-inner p { font-size: 0.9rem; color: #475569; margin-bottom: 0.5rem; }
+  .lesson-card .transfer { color: var(--green); font-weight: 600; }
+  .lesson-card .avoid { color: var(--red); font-weight: 600; }
+  .lesson-summary {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* === FOOTNOTES (bottom, still accessible) === */
+  .footnotes-section {
+    display: none;
+    animation: fadeSlideIn 0.35s ease;
+  }
+  .footnotes-section.active { display: block; }
+  .footnotes {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .footnotes ol { padding-left: 1.5rem; }
+  .footnotes li { margin-bottom: 0.5rem; line-height: 1.5; }
+  .footnotes li a { color: var(--accent); text-decoration: none; }
+  .footnotes li a:hover { text-decoration: underline; }
+
+  .confidence-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  .author-line {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* === SECTION INDICATOR === */
+  .section-indicator {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 100;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+  }
+  .section-indicator.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .header { padding: 2rem 1rem 1rem; }
+    .header h1 { font-size: 1.4rem; }
+    .container { padding: 1rem; }
+    .tab-nav-wrapper { padding: 0 1rem 0.5rem; }
+    .tab-btn { padding: 0.5rem 0.75rem; font-size: 0.78rem; }
+    .filter-bar-wrapper { padding: 0.5rem 1rem; }
+    .filter-pill { font-size: 0.72rem; padding: 3px 8px; }
+    .table-wrapper { overflow-x: auto; }
+    .matrix-table th, .matrix-table td { padding: 0.6rem 0.7rem; font-size: 0.82rem; }
+    .dimension-title { font-size: 1.1rem; }
+    .commentary-preview { display: none; }
+    sup .fn-tooltip { width: 240px; left: 0; transform: none; }
+    sup .fn-tooltip::after { left: 12px; transform: none; }
+    .section-indicator { bottom: 0.75rem; right: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Section Indicator -->
+<div class="section-indicator" id="sectionIndicator"></div>
+
+<div class="header">
+  <h1>CBDC Design Tradeoff Matrix</h1>
+  <p>SBP Digital Rupee benchmarked against five global CBDC pilots across architecture, privacy, offline capability, financial inclusion, and interoperability</p>
+  <div class="meta">Fawad Liaqat | March 2026 | Sources: BIS, IMF, Atlantic Council, Central Bank Publications</div>
+</div>
+
+<!-- Tab Navigation -->
+<div class="tab-nav-wrapper">
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="architecture"><span class="tab-num">1</span>Architecture</button>
+    <button class="tab-btn" data-tab="privacy"><span class="tab-num">2</span>Privacy</button>
+    <button class="tab-btn" data-tab="offline"><span class="tab-num">3</span>Offline</button>
+    <button class="tab-btn" data-tab="inclusion"><span class="tab-num">4</span>Inclusion</button>
+    <button class="tab-btn" data-tab="interop"><span class="tab-num">5</span>Interoperability</button>
+    <button class="tab-btn" data-tab="lessons"><span class="tab-num">&#10003;</span>Lessons</button>
+    <button class="tab-btn" data-tab="sources"><span class="tab-num">&#9432;</span>Sources</button>
+  </div>
+</div>
+
+<!-- CBDC Filter Bar -->
+<div class="filter-bar-wrapper">
+  <div class="filter-bar">
+    <span class="filter-label">Highlight:</span>
+    <button class="filter-pill" data-cbdc="eNaira">eNaira</button>
+    <button class="filter-pill" data-cbdc="Sand Dollar">Sand Dollar</button>
+    <button class="filter-pill" data-cbdc="e-CNY">e-CNY</button>
+    <button class="filter-pill" data-cbdc="Digital Rupee India">Digital Rupee India</button>
+    <button class="filter-pill" data-cbdc="JAM-DEX">JAM-DEX</button>
+    <button class="filter-pill" data-cbdc="Digital Rupee Pakistan">Digital Rupee Pakistan</button>
+    <button class="filter-pill clear-btn" id="clearFilter" style="display:none;">&#10005; Clear</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- DIMENSION 1: ARCHITECTURE -->
+<div class="dimension-section active" data-panel="architecture">
+  <div class="dimension-title"><span class="dimension-num">1</span> Architecture</div>
+  <div class="table-wrapper">
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th>CBDC</th>
+        <th>Model</th>
+        <th>Infrastructure</th>
+        <th>DLT Approach</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-cbdc="eNaira">
+        <td class="cbdc-name">eNaira</td>
+        <td><span class="tag tag-blue">Two-Tier Hybrid</span> CBN issues via Digital Currency Management System (DCMS); financial institutions and PSPs distribute to consumers.<sup data-fn="1">1<span class="fn-tooltip">BIS Papers No. 128 — Central Bank Digital Currencies in Africa. Bank for International Settlements, 2023.</span></sup></td>
+        <td>Centralized ledger built by Bitt Inc. (Barbados). Not a public or permissioned blockchain despite initial marketing.<sup data-fn="2">2<span class="fn-tooltip">BIS CGIDE Report (othp89) — Report on CBDC Design and Interoperability.</span></sup></td>
+        <td><span class="tag tag-amber">Centralized</span> Hyperledger Fabric variant used as infrastructure layer, but architecture is functionally centralized with CBN controlling all transaction visibility.<sup data-fn="1,2">1,2<span class="fn-tooltip">BIS Papers No. 128; BIS CGIDE Report (othp89).</span></sup></td>
+      </tr>
+      <tr data-cbdc="Sand Dollar">
+        <td class="cbdc-name">Sand Dollar</td>
+        <td><span class="tag tag-blue">Two-Tier Hybrid</span> Central Bank of the Bahamas issues; authorized financial institutions (AFIs) distribute via wallets and physical cards.<sup data-fn="3">3<span class="fn-tooltip">BIS Papers No. 147 — Embracing Diversity, Advancing Together: Results of the 2023 BIS Survey on CBDCs.</span></sup></td>
+        <td>Proprietary Cortex DLT stack built by NZIA Limited and Zynesis Pte. Ltd. (Singapore).<sup data-fn="4">4<span class="fn-tooltip">OMFIF, "Three Lessons from Project Sand Dollar," September 2020.</span></sup></td>
+        <td><span class="tag tag-purple">Proprietary DLT</span> Custom distributed ledger; not a standard enterprise blockchain. Designed for small island state transaction volumes.<sup data-fn="3,4">3,4<span class="fn-tooltip">BIS Papers No. 147; OMFIF Sand Dollar analysis.</span></sup></td>
+      </tr>
+      <tr data-cbdc="e-CNY">
+        <td class="cbdc-name">e-CNY</td>
+        <td><span class="tag tag-blue">Two-Tier Hybrid</span> PBOC manages core infrastructure and issuance. Commercial banks and licensed PSPs handle retail distribution and wallet services.<sup data-fn="5">5<span class="fn-tooltip">BIS Papers No. 115 — Multi-CBDC Arrangements and the Future of Cross-Border Payments.</span></sup></td>
+        <td>Hybrid: centralized transaction recording with distributed ledger elements for end-of-day reconciliation. As of Jan 2026, transitioned from cash-like instrument to interest-bearing deposit model.<sup data-fn="6">6<span class="fn-tooltip">Yahoo Finance, "China's Digital Yuan to Become Interest-Bearing in 2026 Overhaul," December 2025.</span></sup></td>
+        <td><span class="tag tag-teal">Hybrid</span> Centralized core with DLT reconciliation layer. PBOC retains option to move to permissioned DLT long-term.<sup data-fn="5">5<span class="fn-tooltip">BIS Papers No. 115.</span></sup></td>
+      </tr>
+      <tr data-cbdc="Digital Rupee India">
+        <td class="cbdc-name">Digital Rupee India</td>
+        <td><span class="tag tag-blue">Two-Tier Hybrid</span> RBI issues; 17+ participating banks distribute retail and wholesale segments separately.<sup data-fn="7">7<span class="fn-tooltip">Reserve Bank of India, CBDC Pilot Documentation.</span></sup></td>
+        <td>Wholesale: Hyperledger Fabric DLT for government securities settlement. Retail: API-based infrastructure deliberately kept off DLT for scalability.<sup data-fn="7,8">7,8<span class="fn-tooltip">RBI CBDC Documentation; FTI Consulting analysis.</span></sup></td>
+        <td><span class="tag tag-green">Split Architecture</span> DLT for wholesale (interbank); centralized API for retail (consumer). Pragmatic scalability decision.<sup data-fn="7">7<span class="fn-tooltip">Reserve Bank of India, CBDC Pilot Documentation.</span></sup></td>
+      </tr>
+      <tr data-cbdc="JAM-DEX">
+        <td class="cbdc-name">JAM-DEX</td>
+        <td><span class="tag tag-blue">Two-Tier Hybrid</span> Bank of Jamaica issues to deposit-taking institutions (DTIs); DTIs distribute to consumers via wallet providers (LYNK, JN Pay).<sup data-fn="9">9<span class="fn-tooltip">Federal Reserve Bank of Kansas City, "Observations from the Retail CBDCs of the Caribbean."</span></sup></td>
+        <td>eCurrency Digital Symmetric Core Currency Cryptography (DSC3). Tokens are digital bearer instruments — transferable without identity connection to ledger.<sup data-fn="9,10">9,10<span class="fn-tooltip">Kansas City Fed; eCurrency DSC3 documentation.</span></sup></td>
+        <td><span class="tag tag-red">No DLT</span> Intentionally anti-blockchain. Symmetric key cryptography (claimed quantum-resistant). BOJ does not see individual transaction participants.<sup data-fn="9,10">9,10<span class="fn-tooltip">Kansas City Fed; eCurrency DSC3 documentation.</span></sup></td>
+      </tr>
+      <tr data-cbdc="Digital Rupee Pakistan">
+        <td class="cbdc-name">Digital Rupee Pakistan</td>
+        <td><span class="tag tag-blue">Two-Tier (Planned)</span> SBP as issuer; commercial banks and PSPs as distributors. Designed to cover 250M people and $400B economy.<sup data-fn="11">11<span class="fn-tooltip">PIDE, "Digital Rupee Set to Transform Pakistan's Financial Landscape."</span></sup></td>
+        <td>Soramitsu platform with Hyperledger Iroha. Largest Soramitsu CBDC project globally. Funded by Japan's Ministry of Economy.<sup data-fn="11,12">11,12<span class="fn-tooltip">PIDE; Profit Pakistan Today, Aug 2025.</span></sup></td>
+        <td><span class="tag tag-amber">DLT (Planned)</span> Hyperledger Iroha. <span class="gap-flag">Detailed architecture not publicly disclosed</span><sup data-fn="12">12<span class="fn-tooltip">Profit Pakistan Today, "SBP Partners with Soramitsu to Pilot Digital Pakistani Rupee," August 2025.</span></sup></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="commentary" onclick="this.classList.toggle('open')">
+    <div class="commentary-toggle">
+      <span class="commentary-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <strong>Commentary</strong>
+      <span class="commentary-preview">Every pilot adopted a two-tier model, confirming...</span>
+    </div>
+    <div class="commentary-body">Every pilot in this comparison adopted a two-tier model, confirming the BIS finding that no central bank has pursued direct retail issuance at scale. The divergence lies in the technology layer. India's decision to keep retail off-DLT is the most pragmatic for a country expecting hundreds of millions of users — DLT throughput constraints are real, not theoretical. Jamaica's anti-blockchain approach is the most architecturally distinctive: DSC3 treats tokens as bearer instruments, which eliminates the central bank's ability to see transaction participants. For Pakistan, the choice of Hyperledger Iroha (a permissioned DLT) commits SBP to a technology that has not yet been proven at the transaction volumes Pakistan's economy would demand. The absence of a published architecture document is a notable gap for a project that entered pilot in September 2025.</div>
+  </div>
+</div>
+
+<!-- DIMENSION 2: PRIVACY MODEL -->
+<div class="dimension-section" data-panel="privacy">
+  <div class="dimension-title"><span class="dimension-num">2</span> Privacy Model</div>
+  <div class="table-wrapper">
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th>CBDC</th>
+        <th>Privacy Approach</th>
+        <th>Anonymity Level</th>
+        <th>KYC Structure</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-cbdc="eNaira">
+        <td class="cbdc-name">eNaira</td>
+        <td><span class="tag tag-red">Full Surveillance</span> CBN can observe all transactions regardless of tier. Privacy is nominal.<sup data-fn="1,13">1,13<span class="fn-tooltip">BIS Papers No. 128; CBN eNaira Regulatory Guidelines.</span></sup></td>
+        <td>Minimal. Even Tier 0 (phone-only) transactions are visible to the central bank. Users widely report surveillance concerns as an adoption barrier.<sup data-fn="14">14<span class="fn-tooltip">The Conversation, "eNaira: Nigeria's Digital Currency Has Had a Slow Start," 2023.</span></sup></td>
+        <td>Tier 0: phone only (N20K/day). Tier 1: NIN. Tier 2: BVN (N200K/day). Tier 3: full KYC (N1M/day). Merchant: unlimited.<sup data-fn="1">1<span class="fn-tooltip">BIS Papers No. 128.</span></sup></td>
+      </tr>
+      <tr data-cbdc="Sand Dollar">
+        <td class="cbdc-name">Sand Dollar</td>
+        <td><span class="tag tag-green">Tiered Anonymity</span> Basic wallets require no KYC, providing functional anonymity for small transactions.<sup data-fn="3">3<span class="fn-tooltip">BIS Papers No. 147.</span></sup></td>
+        <td>Tier 1 is functionally anonymous up to $500 balance / $1,500 monthly. AML monitoring occurs at aggregate level, not individual Tier 1 transactions.<sup data-fn="3">3<span class="fn-tooltip">BIS Papers No. 147.</span></sup></td>
+        <td>Tier 1: none ($500/$1,500). Tier 2: govt ID ($8K/$10K). Tier 3: business license (up to $1M).<sup data-fn="3">3<span class="fn-tooltip">BIS Papers No. 147.</span></sup></td>
+      </tr>
+      <tr data-cbdc="e-CNY">
+        <td class="cbdc-name">e-CNY</td>
+        <td><span class="tag tag-amber">Controlled Transparency</span> "Anonymity for small amounts, traceability for large amounts." State retains ultimate surveillance capability.<sup data-fn="15">15<span class="fn-tooltip">PBOC, "Progress of Research and Development of E-CNY in China," 2022.</span></sup></td>
+        <td>Level 4 (phone-only) provides limited anonymity for small-value transactions. PBOC accesses detailed data only upon official request. Commercial operators handle routine monitoring.<sup data-fn="15">15<span class="fn-tooltip">PBOC e-CNY whitepaper, 2022.</span></sup></td>
+        <td>Level 4: phone only (anonymous, small value). Level 3-1: increasing KYC with higher limits.<sup data-fn="15">15<span class="fn-tooltip">PBOC e-CNY whitepaper, 2022.</span></sup></td>
+      </tr>
+      <tr data-cbdc="Digital Rupee India">
+        <td class="cbdc-name">Digital Rupee India</td>
+        <td><span class="tag tag-green">Managed Anonymity</span> Token-based anonymity for small values (&lt;Rs 2,000). Pattern analysis without identity disclosure for larger transactions.<sup data-fn="7,16">7,16<span class="fn-tooltip">RBI CBDC Documentation; BusinessWorld India.</span></sup></td>
+        <td>Small-value transactions are cash-like in privacy. Threshold-based escalation to full KYC for large transactions.<sup data-fn="16">16<span class="fn-tooltip">BusinessWorld India, "Can India's Digital Rupee Bridge Economic Gaps Without Compromise?"</span></sup></td>
+        <td>Sub-Rs 2,000: token-based, no KYC. Above threshold: full KYC via participating bank.<sup data-fn="7">7<span class="fn-tooltip">Reserve Bank of India, CBDC Pilot Documentation.</span></sup></td>
+      </tr>
+      <tr data-cbdc="JAM-DEX">
+        <td class="cbdc-name">JAM-DEX</td>
+        <td><span class="tag tag-green">Privacy by Default</span> BOJ structurally cannot identify P2P transaction participants. Token design embeds privacy at the protocol level.<sup data-fn="9,10">9,10<span class="fn-tooltip">Kansas City Fed; eCurrency DSC3 documentation.</span></sup></td>
+        <td>High. Bearer instrument model means ownership = possession. BOJ sees aggregate flows but not individual identities.<sup data-fn="10">10<span class="fn-tooltip">eCurrency, DSC3 Quantum-Resistant Technology documentation.</span></sup></td>
+        <td>Minimal entry: name, address, taxpayer ID, photo ID. KYT (Know Your Transaction) rather than traditional KYC.<sup data-fn="9">9<span class="fn-tooltip">Federal Reserve Bank of Kansas City, Caribbean CBDCs.</span></sup></td>
+      </tr>
+      <tr data-cbdc="Digital Rupee Pakistan">
+        <td class="cbdc-name">Digital Rupee Pakistan</td>
+        <td><span class="tag tag-gray">Stated: Privacy-Centric</span> Claims of user data minimization and anonymization techniques. <span class="gap-flag">No published privacy architecture</span><sup data-fn="12">12<span class="fn-tooltip">Profit Pakistan Today, "SBP Partners with Soramitsu," August 2025.</span></sup></td>
+        <td><span class="gap-flag">Not publicly disclosed</span> Soramitsu documentation references encryption and multi-signature wallets, but no tier structure or anonymity thresholds published.<sup data-fn="12">12<span class="fn-tooltip">Profit Pakistan Today, Aug 2025.</span></sup></td>
+        <td><span class="gap-flag">Not publicly disclosed</span><sup data-fn="12">12<span class="fn-tooltip">Profit Pakistan Today, Aug 2025.</span></sup></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="commentary" onclick="this.classList.toggle('open')">
+    <div class="commentary-toggle">
+      <span class="commentary-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <strong>Commentary</strong>
+      <span class="commentary-preview">Privacy design is the sharpest differentiator...</span>
+    </div>
+    <div class="commentary-body">Privacy design is the sharpest differentiator in this comparison, and it correlates with adoption outcomes. Nigeria's full-surveillance model contributed directly to adoption failure: IMF and academic sources both identify privacy concerns as a major barrier. Jamaica's protocol-level privacy (BOJ cannot see participants) is the strongest civil liberties approach, though it raises AML enforcement questions. India's threshold-based anonymity is the most balanced for an emerging market context — small daily transactions stay private, while large flows remain auditable. For Pakistan, where Karandaaz K-FIS 2024 shows only 9% of financially excluded adults trust banks, the privacy model is not a technical detail but a make-or-break adoption factor. SBP's failure to publish a privacy architecture for a pilot already underway is concerning. Citizens with low institutional trust will not adopt a system whose surveillance capabilities are undefined.</div>
+  </div>
+</div>
+
+<!-- DIMENSION 3: OFFLINE CAPABILITY -->
+<div class="dimension-section" data-panel="offline">
+  <div class="dimension-title"><span class="dimension-num">3</span> Offline Capability</div>
+  <div class="table-wrapper">
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th>CBDC</th>
+        <th>Offline Support</th>
+        <th>Mechanism</th>
+        <th>Practical Limits</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-cbdc="eNaira">
+        <td class="cbdc-name">eNaira</td>
+        <td><span class="tag tag-amber">Partial (USSD)</span></td>
+        <td>USSD code *997# enables feature phone access without internet. Not true offline — requires cellular signal.<sup data-fn="17">17<span class="fn-tooltip">Nairametrics, "Nigerians Can Now Use eNaira Without Internet," August 2022.</span></sup></td>
+        <td>Same tier transaction limits apply. Reports indicate USSD code was non-functional for some users.<sup data-fn="14">14<span class="fn-tooltip">The Conversation, "eNaira: Nigeria's Digital Currency Has Had a Slow Start," 2023.</span></sup></td>
+      </tr>
+      <tr data-cbdc="Sand Dollar">
+        <td class="cbdc-name">Sand Dollar</td>
+        <td><span class="tag tag-green">Yes</span></td>
+        <td>Pre-set dollar value loaded from ATM for offline use. Wallet updates and reconciles upon network reconnection.<sup data-fn="3">3<span class="fn-tooltip">BIS Papers No. 147.</span></sup></td>
+        <td>Pre-set value limits (specific amounts not published). Designed for hurricane-prone island environment where connectivity drops are routine.<sup data-fn="3">3<span class="fn-tooltip">BIS Papers No. 147.</span></sup></td>
+      </tr>
+      <tr data-cbdc="e-CNY">
+        <td class="cbdc-name">e-CNY</td>
+        <td><span class="tag tag-amber">Limited Evidence</span></td>
+        <td>Not extensively documented in available BIS survey or PBOC publications. NFC-based hardware wallets have been demonstrated in controlled settings.<sup data-fn="5">5<span class="fn-tooltip">BIS Papers No. 115.</span></sup></td>
+        <td><span class="confidence-note">Low confidence — offline capability not confirmed for production use</span></td>
+      </tr>
+      <tr data-cbdc="Digital Rupee India">
+        <td class="cbdc-name">Digital Rupee India</td>
+        <td><span class="tag tag-amber">Referenced, Not Confirmed</span></td>
+        <td>RBI has mentioned offline capability in feature announcements, but implementation details and mechanism remain undisclosed.<sup data-fn="7">7<span class="fn-tooltip">Reserve Bank of India, CBDC Pilot Documentation.</span></sup></td>
+        <td><span class="confidence-note">Low confidence — feature mentioned but not operationally verified</span></td>
+      </tr>
+      <tr data-cbdc="JAM-DEX">
+        <td class="cbdc-name">JAM-DEX</td>
+        <td><span class="tag tag-red">Not Confirmed</span></td>
+        <td>No offline transaction capability documented in available sources. Mobile wallet operation assumed to require connectivity.<sup data-fn="9">9<span class="fn-tooltip">Kansas City Fed, Caribbean CBDCs.</span></sup></td>
+        <td><span class="confidence-note">Low confidence — absence of evidence, not evidence of absence</span></td>
+      </tr>
+      <tr data-cbdc="Digital Rupee Pakistan">
+        <td class="cbdc-name">Digital Rupee Pakistan</td>
+        <td><span class="tag tag-amber">Planned</span></td>
+        <td>Soramitsu documentation references offline payment features for smartphones without continuous internet access. <span class="gap-flag">Mechanism not disclosed (NFC? USSD? Stored value?)</span><sup data-fn="12">12<span class="fn-tooltip">Profit Pakistan Today, Aug 2025.</span></sup></td>
+        <td><span class="gap-flag">Limits, fallback design, and reconciliation protocol not disclosed</span><sup data-fn="12">12<span class="fn-tooltip">Profit Pakistan Today, Aug 2025.</span></sup></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="commentary" onclick="this.classList.toggle('open')">
+    <div class="commentary-toggle">
+      <span class="commentary-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <strong>Commentary</strong>
+      <span class="commentary-preview">Offline capability is the most underdeveloped dimension...</span>
+    </div>
+    <div class="commentary-body">Offline capability is the most underdeveloped dimension across all six CBDCs, which is striking given that every country in this comparison has populations with intermittent connectivity. Only the Sand Dollar has a documented, production-ready offline mechanism — and it was designed that way because Bahamian islands routinely lose connectivity during hurricane season. This is not coincidence but necessity driving design. For Pakistan, where PTA data shows only 81% 3G/4G coverage and rural internet penetration sits at 36.5%, offline capability is not a feature — it is a precondition for the stated goal of reaching 100 million unbanked adults. Soramitsu's claim of offline features needs to be backed by a published mechanism and tested against Pakistan's specific connectivity constraints: not just "no internet" but "2G-only areas with intermittent signal and power outages."</div>
+  </div>
+</div>
+
+<!-- DIMENSION 4: FINANCIAL INCLUSION -->
+<div class="dimension-section" data-panel="inclusion">
+  <div class="dimension-title"><span class="dimension-num">4</span> Financial Inclusion Mechanism</div>
+  <div class="table-wrapper">
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th>CBDC</th>
+        <th>Primary Mechanism</th>
+        <th>Target Population</th>
+        <th>Adoption Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-cbdc="eNaira">
+        <td class="cbdc-name">eNaira</td>
+        <td><span class="tag tag-green">Tiered KYC</span> Tier 0 requires only phone number — designed to bypass Nigeria's NIN verification bottleneck for unbanked populations.<sup data-fn="1">1<span class="fn-tooltip">BIS Papers No. 128.</span></sup></td>
+        <td>38M unbanked Nigerians. Agent banking model through licensed PSPs. USSD access for feature phone users.<sup data-fn="1,2">1,2<span class="fn-tooltip">BIS Papers No. 128; BIS CGIDE Report.</span></sup></td>
+        <td><span class="tag tag-red">Failed</span> 98.5% wallets unused (IMF WP/23/104). Tier 0 was bypassed in practice — most users required NIN/BVN anyway. Agent network insufficient.<sup data-fn="18">18<span class="fn-tooltip">IMF Working Paper WP/23/104, "Nigeria's eNaira, One Year After," Jookyung Ree, May 2023.</span></sup></td>
+      </tr>
+      <tr data-cbdc="Sand Dollar">
+        <td class="cbdc-name">Sand Dollar</td>
+        <td><span class="tag tag-green">Geographic Reach</span> Designed for 700+ island archipelago where physical banking is impossible. Tier 1 requires no consumer due diligence.<sup data-fn="3">3<span class="fn-tooltip">BIS Papers No. 147.</span></sup></td>
+        <td>Unbanked populations on remote islands. Physical payment card option for non-smartphone users.<sup data-fn="3">3<span class="fn-tooltip">BIS Papers No. 147.</span></sup></td>
+        <td><span class="tag tag-amber">Limited</span> ~138K wallets in 400K population but &lt;1% of currency in circulation. Transaction volumes remain negligible. Merchant acceptance at ~1,800.<sup data-fn="19">19<span class="fn-tooltip">Central Bank of the Bahamas; Tribune 242 coverage.</span></sup></td>
+      </tr>
+      <tr data-cbdc="e-CNY">
+        <td class="cbdc-name">e-CNY</td>
+        <td><span class="tag tag-blue">Urban-First + Welfare</span> Level 4 anonymous wallet (phone only) for small transactions. Government payment integration for welfare disbursement.<sup data-fn="5,6">5,6<span class="fn-tooltip">BIS Papers No. 115; Yahoo Finance, Dec 2025.</span></sup></td>
+        <td>Urban consumers initially. Progressive expansion to welfare and government payments. 19+ participating banks.<sup data-fn="6">6<span class="fn-tooltip">Yahoo Finance, e-CNY 2026 overhaul.</span></sup></td>
+        <td><span class="tag tag-amber">Scale Without Depth</span> 230M wallets but 0.2% of payment volume. Most wallets created via promotional schemes, not organic need.<sup data-fn="20">20<span class="fn-tooltip">CSEP India, "China's CBDC: First-Mover Advantage."</span></sup></td>
+      </tr>
+      <tr data-cbdc="Digital Rupee India">
+        <td class="cbdc-name">Digital Rupee India</td>
+        <td><span class="tag tag-green">UPI Integration</span> Programmable transfers for welfare (Subhadra Yojana: Rs 10K/year to women). Available through Google Pay, PhonePe, Amazon Pay — existing apps, not new onboarding.<sup data-fn="7,21">7,21<span class="fn-tooltip">RBI Documentation; TradingView/Invezz, 2025.</span></sup></td>
+        <td>190M unbanked Indians. Welfare recipients via programmable disbursement. Merchant integration through existing payment rails.<sup data-fn="7">7<span class="fn-tooltip">Reserve Bank of India.</span></sup></td>
+        <td><span class="tag tag-green">Growing</span> 6M users; 334% YoY growth in circulation (Rs 10.16B by March 2025). Peak 1M daily transactions. Integration with familiar apps is a key differentiator.<sup data-fn="21">21<span class="fn-tooltip">TradingView/Invezz, "India's e-Rupee Circulation Jumps," 2025.</span></sup></td>
+      </tr>
+      <tr data-cbdc="JAM-DEX">
+        <td class="cbdc-name">JAM-DEX</td>
+        <td><span class="tag tag-green">Minimal Barrier</span> No bank account required. No payment fees. True P2P transfer without intermediary. Minimal KYC: name, address, taxpayer ID, photo ID.<sup data-fn="9">9<span class="fn-tooltip">Kansas City Fed, Caribbean CBDCs.</span></sup></td>
+        <td>~17% unbanked Jamaicans. Focus on removing barriers to entry rather than providing incentives.<sup data-fn="9,10">9,10<span class="fn-tooltip">Kansas City Fed; eCurrency documentation.</span></sup></td>
+        <td><span class="tag tag-amber">Slow</span> ~260K accounts. Single wallet provider (LYNK) until August 2025. Merchant POS integration remains the bottleneck — governor stated breakthrough depends on POS conversion.<sup data-fn="22">22<span class="fn-tooltip">Ledger Insights, "Jamaica CBDC: Government POS Upgrades," 2025.</span></sup></td>
+      </tr>
+      <tr data-cbdc="Digital Rupee Pakistan">
+        <td class="cbdc-name">Digital Rupee Pakistan</td>
+        <td><span class="tag tag-blue">RAAST + Agent Model</span> Integration with RAAST instant payment system. Planned agent banking via existing 763K branchless banking agents. Targets remittance recipients.<sup data-fn="11,23">11,23<span class="fn-tooltip">PIDE; SBP Branchless Banking Data.</span></sup></td>
+        <td>100M+ unbanked adults. 38.3M remittance recipients. Daily-wage earners. <span class="gap-flag">Wallet tier design not disclosed</span><sup data-fn="11,12">11,12<span class="fn-tooltip">PIDE; Profit Pakistan Today, Aug 2025.</span></sup></td>
+        <td><span class="tag tag-gray">Pre-Launch</span> Pilot began September 2025. No operational metrics available. <span class="gap-flag">Onboarding requirements undefined</span><sup data-fn="12">12<span class="fn-tooltip">Profit Pakistan Today, Aug 2025.</span></sup></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="commentary" onclick="this.classList.toggle('open')">
+    <div class="commentary-toggle">
+      <span class="commentary-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <strong>Commentary</strong>
+      <span class="commentary-preview">India's approach is the standout for inclusion...</span>
+    </div>
+    <div class="commentary-body">India's approach is the standout for inclusion. Rather than building a new onboarding path (which Nigeria tried and failed at), RBI embedded the Digital Rupee into apps people already use — Google Pay, PhonePe, Amazon Pay. This eliminated the single largest friction point: getting users to download and learn a new application. The eNaira's Tier 0 was theoretically sound but operationally hollow — the NIN verification system it was supposed to bypass was still required in practice, and the agent network never materialized at scale. For Pakistan, the RAAST integration strategy mirrors India's approach, which is promising. But the K-FIS 2024 data reveals the deeper problem: with only 14% of women holding any financial account and 91% of excluded adults distrusting formal institutions, the inclusion mechanism must address trust and gender access, not just reduce KYC friction. JazzCash and Easypaisa already have 83 million accounts — the Digital Rupee needs to explain what it offers that these existing services do not.</div>
+  </div>
+</div>
+
+<!-- DIMENSION 5: INTEROPERABILITY -->
+<div class="dimension-section" data-panel="interop">
+  <div class="dimension-title"><span class="dimension-num">5</span> Interoperability</div>
+  <div class="table-wrapper">
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th>CBDC</th>
+        <th>Domestic Integration</th>
+        <th>Cross-Border</th>
+        <th>Standards</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-cbdc="eNaira">
+        <td class="cbdc-name">eNaira</td>
+        <td>DCMS connected to banking system. Integration limited by low merchant adoption (1 merchant wallet per 50 consumer wallets).<sup data-fn="1,14">1,14<span class="fn-tooltip">BIS Papers No. 128; The Conversation, 2023.</span></sup></td>
+        <td><span class="tag tag-red">None</span> Remittance corridor integration discussed but not implemented.<sup data-fn="2">2<span class="fn-tooltip">BIS CGIDE Report (othp89).</span></sup></td>
+        <td>No published standards alignment.<sup data-fn="2">2<span class="fn-tooltip">BIS CGIDE Report (othp89).</span></sup></td>
+      </tr>
+      <tr data-cbdc="Sand Dollar">
+        <td class="cbdc-name">Sand Dollar</td>
+        <td>ACH integration with banking system — but AFIs have not fully implemented it in proprietary wallets.<sup data-fn="19">19<span class="fn-tooltip">Central Bank of the Bahamas; Tribune 242.</span></sup></td>
+        <td><span class="tag tag-red">Domestic Only</span> Cross-border functionality under exploration; not live.<sup data-fn="19">19<span class="fn-tooltip">Central Bank of the Bahamas; Tribune 242.</span></sup></td>
+        <td>No published standards alignment.<sup data-fn="19">19<span class="fn-tooltip">Central Bank of the Bahamas; Tribune 242.</span></sup></td>
+      </tr>
+      <tr data-cbdc="e-CNY">
+        <td class="cbdc-name">e-CNY</td>
+        <td><span class="tag tag-green">Full Integration</span> Connected to domestic payment infrastructure and all major commercial bank networks.<sup data-fn="5">5<span class="fn-tooltip">BIS Papers No. 115.</span></sup></td>
+        <td><span class="tag tag-green">Project mBridge</span> Multi-CBDC platform with HK, Thailand, Saudi Arabia, UAE. $55.49B cumulative volume. e-CNY accounts for 95.3% of mBridge settlement. Retail testing in border regions.<sup data-fn="24">24<span class="fn-tooltip">PYMNTS, "Project mBridge Processed $55.49B in Transaction Volume," 2026.</span></sup></td>
+        <td>ISO 20022 alignment. mBridge protocol.<sup data-fn="24">24<span class="fn-tooltip">PYMNTS, mBridge, 2026.</span></sup></td>
+      </tr>
+      <tr data-cbdc="Digital Rupee India">
+        <td class="cbdc-name">Digital Rupee India</td>
+        <td><span class="tag tag-green">UPI Rails</span> Available through 19 bank apps and major payment platforms. Built on existing UPI infrastructure.<sup data-fn="7,21">7,21<span class="fn-tooltip">RBI; TradingView/Invezz, 2025.</span></sup></td>
+        <td><span class="tag tag-amber">In Development</span> UPI-PayNow linkage with Singapore live. BRICS cross-border CBDC discussions underway.<sup data-fn="25">25<span class="fn-tooltip">BraveNewCoin, "India Proposes Linking BRICS Digital Currencies."</span></sup></td>
+        <td>UPI protocols. ISO 20022 alignment in progress.<sup data-fn="25">25<span class="fn-tooltip">BraveNewCoin, BRICS digital currencies.</span></sup></td>
+      </tr>
+      <tr data-cbdc="JAM-DEX">
+        <td class="cbdc-name">JAM-DEX</td>
+        <td><span class="tag tag-red">Struggling</span> POS integration is the critical bottleneck. Merchants refuse separate devices. Dynamic QR codes tested Sept 2024 as workaround.<sup data-fn="22">22<span class="fn-tooltip">Ledger Insights, Jamaica CBDC POS, 2025.</span></sup></td>
+        <td><span class="tag tag-red">None</span> Caribbean cooperation discussed; no mechanism live.<sup data-fn="22">22<span class="fn-tooltip">Ledger Insights, 2025.</span></sup></td>
+        <td>No published standards alignment.<sup data-fn="22">22<span class="fn-tooltip">Ledger Insights, 2025.</span></sup></td>
+      </tr>
+      <tr data-cbdc="Digital Rupee Pakistan">
+        <td class="cbdc-name">Digital Rupee Pakistan</td>
+        <td><span class="tag tag-amber">Planned: RAAST</span> Integration with Pakistan's instant payment system. 838K RAAST P2M merchants could serve as acceptance network. <span class="gap-flag">Integration timeline not disclosed</span><sup data-fn="11,23">11,23<span class="fn-tooltip">PIDE; SBP Branchless Banking Data.</span></sup></td>
+        <td><span class="tag tag-amber">Remittance Focus</span> Stated goal of reducing remittance costs by 30%. Targeting $8B annual informal outflows. <span class="gap-flag">No protocol or partner country disclosed</span><sup data-fn="23">23<span class="fn-tooltip">SBP Branchless Banking Data; Karandaaz K-FIS 2024; PTA Annual Report 2024-25.</span></sup></td>
+        <td><span class="gap-flag">Not disclosed</span><sup data-fn="12">12<span class="fn-tooltip">Profit Pakistan Today, Aug 2025.</span></sup></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="commentary" onclick="this.classList.toggle('open')">
+    <div class="commentary-toggle">
+      <span class="commentary-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <strong>Commentary</strong>
+      <span class="commentary-preview">China's interoperability lead is commanding...</span>
+    </div>
+    <div class="commentary-body">China's interoperability lead is commanding. Project mBridge has processed over $55 billion and involves central banks from four countries — no other CBDC in this comparison has anything close to production cross-border capability. India's UPI-PayNow linkage with Singapore is the second most advanced, and it builds on proven domestic rails. The contrast with Nigeria and Jamaica is instructive: both launched CBDCs with no interoperability plan, and merchant integration became their binding constraint. For Pakistan, the remittance corridor opportunity is real ($8B in informal outflows is significant), but SBP has not disclosed a cross-border protocol, partner countries, or standards alignment. RAAST integration for domestic use is the right foundation — 838K P2M merchants and 1.9 billion lifetime transactions mean the domestic rails exist. The question is whether SBP treats the Digital Rupee as a RAAST extension (pragmatic) or as a parallel system (likely to fail).</div>
+  </div>
+</div>
+
+<!-- LESSONS SECTION -->
+<div class="lessons-section" data-panel="lessons">
+  <h2>What the Digital Rupee Should Learn From Each Case</h2>
+
+  <div class="lesson-card open">
+    <div class="lesson-toggle" onclick="this.parentElement.classList.toggle('open')">
+      <span class="lesson-chevron"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h3>eNaira (Nigeria)</h3>
+      <span class="lesson-summary">Tiered KYC model &bull; Surveillance adoption risk</span>
+    </div>
+    <div class="lesson-body"><div class="lesson-body-inner">
+    <p><span class="transfer">Transfer:</span> The tiered KYC model (Tier 0 with phone-only access) is the right framework for reaching Pakistan's 100 million unbanked adults. But it must be operationally real, not architecturally theoretical. Nigeria designed Tier 0 to bypass NIN verification, then failed to enforce that bypass — users still encountered NIN requirements. SBP must guarantee that the lowest-tier wallet functions independently of NADRA verification bottlenecks from day one, with transaction limits calibrated to Pakistani daily wage levels (PKR 800-1,500).</p>
+    <p><span class="avoid">Avoid:</span> Launching with full central bank transaction visibility and no published privacy architecture. Nigeria's surveillance model is a documented adoption killer — 98.5% wallet dormancy is the evidence. In a country where K-FIS 2024 shows 91% of excluded adults distrust financial institutions, repeating this model would be fatal.</p>
+    </div></div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-toggle" onclick="this.parentElement.classList.toggle('open')">
+      <span class="lesson-chevron"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h3>Sand Dollar (Bahamas)</h3>
+      <span class="lesson-summary">Offline mechanism &bull; Bank integration failure</span>
+    </div>
+    <div class="lesson-body"><div class="lesson-body-inner">
+    <p><span class="transfer">Transfer:</span> The Sand Dollar's offline capability — pre-loaded value that reconciles on reconnection — is the only production-tested offline mechanism in this comparison. Pakistan's rural connectivity profile (36.5% rural internet penetration, frequent power outages) makes this feature essential. SBP should study the Sand Dollar's ATM-to-wallet loading mechanism and adapt it to Pakistan's agent banking infrastructure, where 287,000 active agents could serve as offline loading points.</p>
+    <p><span class="avoid">Avoid:</span> Relying on a technology vendor (NZIA/Zynesis) without ensuring domestic bank buy-in. The Sand Dollar's AFIs never fully implemented ACH integration in their wallets, creating a fragmented user experience. SBP must secure binding commitments from JazzCash and Easypaisa before pilot expansion, not after.</p>
+    </div></div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-toggle" onclick="this.parentElement.classList.toggle('open')">
+      <span class="lesson-chevron"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h3>e-CNY (China)</h3>
+      <span class="lesson-summary">Cross-border via mBridge &bull; Vanity wallet metrics</span>
+    </div>
+    <div class="lesson-body"><div class="lesson-body-inner">
+    <p><span class="transfer">Transfer:</span> China's cross-border interoperability through Project mBridge demonstrates that CBDC remittance corridors are technically feasible at scale ($55.49B processed). Pakistan receives $30B+ in annual remittances — a CBDC that reduces corridor costs by even 10% would generate measurable economic value. SBP should seek mBridge observer status or develop a bilateral CBDC corridor with the UAE (Pakistan's largest remittance source) early in the pilot phase.</p>
+    <p><span class="avoid">Avoid:</span> Generating wallet numbers through promotional schemes without organic demand. China's 230 million wallets represent 0.2% of payment volume — a vanity metric that masks weak actual adoption. SBP should measure active monthly transacting users, not total wallet downloads.</p>
+    </div></div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-toggle" onclick="this.parentElement.classList.toggle('open')">
+      <span class="lesson-chevron"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h3>Digital Rupee India (e-Rupee)</h3>
+      <span class="lesson-summary">Embed in existing apps &bull; Defer wholesale CBDC</span>
+    </div>
+    <div class="lesson-body"><div class="lesson-body-inner">
+    <p><span class="transfer">Transfer:</span> India's decision to distribute the Digital Rupee through existing apps (Google Pay, PhonePe, Amazon Pay) rather than requiring a separate CBDC app is the single most important design lesson in this comparison. It eliminated the onboarding cliff that destroyed eNaira adoption. Pakistan has a comparable opportunity: JazzCash (48M accounts) and Easypaisa (35M accounts) already have installed user bases. Embedding the Digital Rupee as a feature within these apps — not as a competing product — is the highest-probability path to adoption.</p>
+    <p><span class="avoid">Avoid:</span> RBI's wholesale CBDC underperformance (only Rs 0.8M in circulation despite the government securities use case). Pakistan should prioritize retail adoption and defer wholesale experimentation until the retail product has traction.</p>
+    </div></div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-toggle" onclick="this.parentElement.classList.toggle('open')">
+      <span class="lesson-chevron"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h3>JAM-DEX (Jamaica)</h3>
+      <span class="lesson-summary">Protocol-level privacy &bull; Single wallet provider risk</span>
+    </div>
+    <div class="lesson-body"><div class="lesson-body-inner">
+    <p><span class="transfer">Transfer:</span> JAM-DEX's protocol-level privacy (BOJ cannot see transaction participants) is the most civil-liberties-protective design in this comparison. While Pakistan may not adopt full bearer-instrument anonymity, the principle is transferable: embed privacy in the protocol, not in the policy. A system that is technically capable of surveillance but promises not to surveil will not earn trust from a population that already distrusts financial institutions. SBP should consider a Jamaica-inspired model where small-value P2P transactions are structurally private.</p>
+    <p><span class="avoid">Avoid:</span> Launching with a single wallet provider. Jamaica had only LYNK as a wallet provider for over three years, creating a single point of failure and limiting competition. SBP should mandate a minimum of three wallet providers (ideally including JazzCash, Easypaisa, and at least one bank app) at pilot launch.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- FOOTNOTES SECTION -->
+<div class="footnotes-section" data-panel="sources">
+  <div class="footnotes">
+  <h3>Sources</h3>
+  <ol>
+    <li id="fn-1">BIS Papers No. 128 — Central Bank Digital Currencies in Africa. Bank for International Settlements, 2023. <a href="https://www.bis.org/publ/bppdf/bispap128.pdf">bis.org/publ/bppdf/bispap128.pdf</a></li>
+    <li id="fn-2">BIS CGIDE Report (othp89) — Report on CBDC Design and Interoperability. <a href="https://www.bis.org/publ/othp89.pdf">bis.org/publ/othp89.pdf</a></li>
+    <li id="fn-3">BIS Papers No. 147 — Embracing Diversity, Advancing Together: Results of the 2023 BIS Survey on CBDCs. <a href="https://www.bis.org/publ/bppdf/bispap147.pdf">bis.org/publ/bppdf/bispap147.pdf</a></li>
+    <li id="fn-4">OMFIF, "Three Lessons from Project Sand Dollar," September 2020. <a href="https://www.omfif.org/2020/09/three-lessons-from-project-sand-dollar/">omfif.org</a></li>
+    <li id="fn-5">BIS Papers No. 115 — Multi-CBDC Arrangements and the Future of Cross-Border Payments. <a href="https://www.bis.org/publ/bppdf/bispap115.pdf">bis.org/publ/bppdf/bispap115.pdf</a></li>
+    <li id="fn-6">Yahoo Finance, "China's Digital Yuan to Become Interest-Bearing in 2026 Overhaul," December 2025. <a href="https://finance.yahoo.com/news/china-digital-yuan-become-interest-114013815.html">finance.yahoo.com</a></li>
+    <li id="fn-7">Reserve Bank of India, CBDC Pilot Documentation. <a href="https://www.reserve-bank-india.org/cbdc">reserve-bank-india.org/cbdc</a></li>
+    <li id="fn-8">FTI Consulting, "Central Bank Digital Currencies: India's Future of Money or a Failing Experiment?" <a href="https://www.fticonsulting.com/insights/articles/central-bank-digital-currencies-india-future-money-failing-experiment">fticonsulting.com</a></li>
+    <li id="fn-9">Federal Reserve Bank of Kansas City, "Observations from the Retail CBDCs of the Caribbean." <a href="https://www.kansascityfed.org/research/payments-system-research-briefings/observations-from-the-retail-cbdcs-of-the-caribbean/">kansascityfed.org</a></li>
+    <li id="fn-10">eCurrency, "Digital Currency Initiative — DSC3 Quantum-Resistant Technology." <a href="https://www.ecurrency.net/post/digital-currency-initiative-ecurrency-s-dsc3-quantum-resistant-technology-aims-to-enhance-privacy-a">ecurrency.net</a></li>
+    <li id="fn-11">Pakistan Institute of Development Economics (PIDE), "Digital Rupee Set to Transform Pakistan's Financial Landscape." <a href="https://file.pide.org.pk/pdfpideinpress/pip-digital-rupee-set-to-transform-pakistans-financial-landscape.pdf">pide.org.pk</a></li>
+    <li id="fn-12">Profit Pakistan Today, "SBP Partners with Soramitsu to Pilot Digital Pakistani Rupee," August 2025. <a href="https://profit.pakistantoday.com.pk/2025/08/12/sbp-partners-with-soramitsu-to-pilot-digital-pakistani-rupee-in-2025/">profit.pakistantoday.com.pk</a></li>
+    <li id="fn-13">CBN, eNaira Regulatory Guidelines and Circular. <a href="https://www.cbn.gov.ng/Out/2021/FPRD/eNairaCircularAndGuidelines%20FINAL.pdf">cbn.gov.ng</a></li>
+    <li id="fn-14">The Conversation, "eNaira: Nigeria's Digital Currency Has Had a Slow Start," 2023. <a href="https://theconversation.com/enaira-nigerias-digital-currency-has-had-a-slow-start-whats-holding-it-back-209470">theconversation.com</a></li>
+    <li id="fn-15">PBOC, "Progress of Research and Development of E-CNY in China," 2022. <a href="https://www.pbc.gov.cn/en/3935690/3935759/4696666/2022110110364344083.pdf">pbc.gov.cn</a></li>
+    <li id="fn-16">BusinessWorld India, "Can India's Digital Rupee Bridge Economic Gaps Without Compromise?" <a href="https://www.businessworld.in/article/can-indias-digital-rupee-bridge-economic-gaps-without-compromise-559477">businessworld.in</a></li>
+    <li id="fn-17">Nairametrics, "Nigerians Can Now Use eNaira Without Internet," August 2022. <a href="https://nairametrics.com/2022/08/26/nigerians-can-now-use-enaira-without-any-internet/">nairametrics.com</a></li>
+    <li id="fn-18">IMF Working Paper WP/23/104, "Nigeria's eNaira, One Year After," Jookyung Ree, May 2023. <a href="https://www.imf.org/en/publications/wp/issues/2023/05/16/nigerias-enaira-one-year-after-533487">imf.org</a></li>
+    <li id="fn-19">Central Bank of the Bahamas, Sand Dollar press releases and documentation, 2024. <a href="https://www.sanddollar.bs/about">sanddollar.bs</a>; Tribune 242 coverage.</li>
+    <li id="fn-20">CSEP India, "China's CBDC: First-Mover Advantage and Policy Pathways for India." <a href="https://csep.org/blog/central-bank-digital-currency-chinas-first-mover-advantage-and-policy-pathways-for-india/">csep.org</a></li>
+    <li id="fn-21">TradingView/Invezz, "India's e-Rupee Circulation Jumps as RBI Eyes Cross-Border Adoption," 2025. <a href="https://www.tradingview.com/news/invezz:b410c962d094b:0-india-s-e-rupee-circulation-jumps-as-rbi-eyes-cross-border-adoption/">tradingview.com</a></li>
+    <li id="fn-22">Ledger Insights, "Jamaica CBDC: Government POS Upgrades," 2025. <a href="https://www.ledgerinsights.com/jamaica-cbdc-government-pos-upgrades/">ledgerinsights.com</a></li>
+    <li id="fn-23">SBP Branchless Banking Data; Karandaaz K-FIS 2024; PTA Annual Report 2024-25.</li>
+    <li id="fn-24">PYMNTS, "Project mBridge Processed $55.49B in Transaction Volume," 2026. <a href="https://www.pymnts.com/news/cross-border-commerce/cross-border-payments/2026/cross-border-payments-platform-project-mbridge-processed-55-49b-in-transaction-volume/">pymnts.com</a></li>
+    <li id="fn-25">BraveNewCoin, "India Proposes Linking BRICS Digital Currencies to Ease Cross-Border Payments." <a href="https://bravenewcoin.com/insights/india-proposes-linking-brics-digital-currencies-to-ease-cross-border-payments">bravenewcoin.com</a></li>
+  </ol>
+  </div>
+</div>
+
+<div class="author-line">
+  Fawad Liaqat | CBDC Design Tradeoff Matrix | March 2026<br>
+  Data sources: BIS (othp89, Papers 128, 147, 115), IMF (WP/23/104, FTN063), Central Bank publications (CBN, CBOB, PBOC, RBI, BOJ, SBP), Atlantic Council CBDC Tracker, HRF CBDC Tracker
+</div>
+
+</div>
+
+<script>
+// === TAB NAVIGATION ===
+const tabBtns = document.querySelectorAll('.tab-btn');
+const dimSections = document.querySelectorAll('.dimension-section');
+const lessonSection = document.querySelector('.lessons-section');
+const footnotesSection = document.querySelector('.footnotes-section');
+const sectionNames = {
+  architecture: 'Architecture',
+  privacy: 'Privacy Model',
+  offline: 'Offline Capability',
+  inclusion: 'Financial Inclusion',
+  interop: 'Interoperability',
+  lessons: 'Lessons',
+  sources: 'Sources'
+};
+
+function switchTab(tabName) {
+  tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  dimSections.forEach(s => s.classList.toggle('active', s.dataset.panel === tabName));
+  lessonSection.classList.toggle('active', tabName === 'lessons');
+  footnotesSection.classList.toggle('active', tabName === 'sources');
+
+  // Re-trigger row animations
+  const activePanel = document.querySelector('.dimension-section.active');
+  if (activePanel) {
+    const rows = activePanel.querySelectorAll('tbody tr');
+    rows.forEach(r => {
+      r.style.animation = 'none';
+      r.offsetHeight; // trigger reflow
+      r.style.animation = '';
+    });
+  }
+
+  // Update section indicator
+  updateIndicator(tabName);
+  // Re-apply filter
+  applyFilter();
+}
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+// Keyboard nav (left/right arrows when tab bar focused)
+document.querySelector('.tab-nav').addEventListener('keydown', e => {
+  const tabs = Array.from(tabBtns);
+  const idx = tabs.findIndex(t => t.classList.contains('active'));
+  if (e.key === 'ArrowRight' && idx < tabs.length - 1) { switchTab(tabs[idx+1].dataset.tab); tabs[idx+1].focus(); }
+  if (e.key === 'ArrowLeft' && idx > 0) { switchTab(tabs[idx-1].dataset.tab); tabs[idx-1].focus(); }
+});
+
+// === CBDC FILTER ===
+let activeFilter = null;
+const filterPills = document.querySelectorAll('.filter-pill[data-cbdc]');
+const clearBtn = document.getElementById('clearFilter');
+
+function applyFilter() {
+  const allRows = document.querySelectorAll('.matrix-table tbody tr[data-cbdc]');
+  if (!activeFilter) {
+    allRows.forEach(r => { r.classList.remove('highlighted', 'dimmed'); });
+    clearBtn.style.display = 'none';
+    filterPills.forEach(p => p.classList.remove('active'));
+    return;
+  }
+  clearBtn.style.display = 'inline-block';
+  allRows.forEach(r => {
+    if (r.dataset.cbdc === activeFilter) {
+      r.classList.add('highlighted');
+      r.classList.remove('dimmed');
+    } else {
+      r.classList.add('dimmed');
+      r.classList.remove('highlighted');
+    }
+  });
+}
+
+filterPills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    if (activeFilter === pill.dataset.cbdc) {
+      activeFilter = null;
+    } else {
+      activeFilter = pill.dataset.cbdc;
+    }
+    filterPills.forEach(p => p.classList.toggle('active', p.dataset.cbdc === activeFilter));
+    applyFilter();
+  });
+});
+
+clearBtn.addEventListener('click', () => {
+  activeFilter = null;
+  applyFilter();
+});
+
+// === SCROLL PROGRESS ===
+const progressBar = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progressBar.style.width = Math.min(pct, 100) + '%';
+}, { passive: true });
+
+// === SECTION INDICATOR ===
+const indicator = document.getElementById('sectionIndicator');
+let indicatorTimeout;
+function updateIndicator(tabName) {
+  indicator.textContent = sectionNames[tabName] || '';
+  indicator.classList.add('visible');
+  clearTimeout(indicatorTimeout);
+  indicatorTimeout = setTimeout(() => indicator.classList.remove('visible'), 2000);
+}
+</script>
+
+</body>
+</html>
