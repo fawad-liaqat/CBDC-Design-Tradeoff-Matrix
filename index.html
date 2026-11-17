@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CBDC Design Tradeoff Matrix — SBP Digital Rupee vs. Global Pilots</title>
+<title>CBDC Design Tradeoff Matrix: SBP Digital Rupee vs. Global Pilots</title>
 <style>
   :root {
     --bg: #fafafa;
@@ -585,19 +585,19 @@
     <tbody>
       <tr data-cbdc="eNaira">
         <td class="cbdc-name">eNaira</td>
-        <td><span class="tag tag-blue">Two-Tier Hybrid</span> CBN issues via Digital Currency Management System (DCMS); financial institutions and PSPs distribute to consumers.<sup data-fn="1">1<span class="fn-tooltip">BIS Papers No. 128 — Central Bank Digital Currencies in Africa. Bank for International Settlements, 2023.</span></sup></td>
-        <td>Centralized ledger built by Bitt Inc. (Barbados). Not a public or permissioned blockchain despite initial marketing.<sup data-fn="2">2<span class="fn-tooltip">BIS CGIDE Report (othp89) — Report on CBDC Design and Interoperability.</span></sup></td>
+        <td><span class="tag tag-blue">Two-Tier Hybrid</span> CBN issues via Digital Currency Management System (DCMS); financial institutions and PSPs distribute to consumers.<sup data-fn="1">1<span class="fn-tooltip">BIS Papers No. 128: Central Bank Digital Currencies in Africa. Bank for International Settlements, 2023.</span></sup></td>
+        <td>Centralized ledger built by Bitt Inc. (Barbados). Not a public or permissioned blockchain despite initial marketing.<sup data-fn="2">2<span class="fn-tooltip">BIS CGIDE Report (othp89): Report on CBDC Design and Interoperability.</span></sup></td>
         <td><span class="tag tag-amber">Centralized</span> Hyperledger Fabric variant used as infrastructure layer, but architecture is functionally centralized with CBN controlling all transaction visibility.<sup data-fn="1,2">1,2<span class="fn-tooltip">BIS Papers No. 128; BIS CGIDE Report (othp89).</span></sup></td>
       </tr>
       <tr data-cbdc="Sand Dollar">
         <td class="cbdc-name">Sand Dollar</td>
-        <td><span class="tag tag-blue">Two-Tier Hybrid</span> Central Bank of the Bahamas issues; authorized financial institutions (AFIs) distribute via wallets and physical cards.<sup data-fn="3">3<span class="fn-tooltip">BIS Papers No. 147 — Embracing Diversity, Advancing Together: Results of the 2023 BIS Survey on CBDCs.</span></sup></td>
+        <td><span class="tag tag-blue">Two-Tier Hybrid</span> Central Bank of the Bahamas issues; authorized financial institutions (AFIs) distribute via wallets and physical cards.<sup data-fn="3">3<span class="fn-tooltip">BIS Papers No. 147: Embracing Diversity, Advancing Together: Results of the 2023 BIS Survey on CBDCs.</span></sup></td>
         <td>Proprietary Cortex DLT stack built by NZIA Limited and Zynesis Pte. Ltd. (Singapore).<sup data-fn="4">4<span class="fn-tooltip">OMFIF, "Three Lessons from Project Sand Dollar," September 2020.</span></sup></td>
         <td><span class="tag tag-purple">Proprietary DLT</span> Custom distributed ledger; not a standard enterprise blockchain. Designed for small island state transaction volumes.<sup data-fn="3,4">3,4<span class="fn-tooltip">BIS Papers No. 147; OMFIF Sand Dollar analysis.</span></sup></td>
       </tr>
       <tr data-cbdc="e-CNY">
         <td class="cbdc-name">e-CNY</td>
-        <td><span class="tag tag-blue">Two-Tier Hybrid</span> PBOC manages core infrastructure and issuance. Commercial banks and licensed PSPs handle retail distribution and wallet services.<sup data-fn="5">5<span class="fn-tooltip">BIS Papers No. 115 — Multi-CBDC Arrangements and the Future of Cross-Border Payments.</span></sup></td>
+        <td><span class="tag tag-blue">Two-Tier Hybrid</span> PBOC manages core infrastructure and issuance. Commercial banks and licensed PSPs handle retail distribution and wallet services.<sup data-fn="5">5<span class="fn-tooltip">BIS Papers No. 115: Multi-CBDC Arrangements and the Future of Cross-Border Payments.</span></sup></td>
         <td>Hybrid: centralized transaction recording with distributed ledger elements for end-of-day reconciliation. As of Jan 2026, transitioned from cash-like instrument to interest-bearing deposit model.<sup data-fn="6">6<span class="fn-tooltip">Yahoo Finance, "China's Digital Yuan to Become Interest-Bearing in 2026 Overhaul," December 2025.</span></sup></td>
         <td><span class="tag tag-teal">Hybrid</span> Centralized core with DLT reconciliation layer. PBOC retains option to move to permissioned DLT long-term.<sup data-fn="5">5<span class="fn-tooltip">BIS Papers No. 115.</span></sup></td>
       </tr>
@@ -610,7 +610,7 @@
       <tr data-cbdc="JAM-DEX">
         <td class="cbdc-name">JAM-DEX</td>
         <td><span class="tag tag-blue">Two-Tier Hybrid</span> Bank of Jamaica issues to deposit-taking institutions (DTIs); DTIs distribute to consumers via wallet providers (LYNK, JN Pay).<sup data-fn="9">9<span class="fn-tooltip">Federal Reserve Bank of Kansas City, "Observations from the Retail CBDCs of the Caribbean."</span></sup></td>
-        <td>eCurrency Digital Symmetric Core Currency Cryptography (DSC3). Tokens are digital bearer instruments — transferable without identity connection to ledger.<sup data-fn="9,10">9,10<span class="fn-tooltip">Kansas City Fed; eCurrency DSC3 documentation.</span></sup></td>
+        <td>eCurrency Digital Symmetric Core Currency Cryptography (DSC3). Tokens are digital bearer instruments, transferable without identity connection to ledger.<sup data-fn="9,10">9,10<span class="fn-tooltip">Kansas City Fed; eCurrency DSC3 documentation.</span></sup></td>
         <td><span class="tag tag-red">No DLT</span> Intentionally anti-blockchain. Symmetric key cryptography (claimed quantum-resistant). BOJ does not see individual transaction participants.<sup data-fn="9,10">9,10<span class="fn-tooltip">Kansas City Fed; eCurrency DSC3 documentation.</span></sup></td>
       </tr>
       <tr data-cbdc="Digital Rupee Pakistan">
@@ -628,7 +628,7 @@
       <strong>Commentary</strong>
       <span class="commentary-preview">Every pilot adopted a two-tier model, confirming...</span>
     </div>
-    <div class="commentary-body">Every pilot in this comparison adopted a two-tier model, confirming the BIS finding that no central bank has pursued direct retail issuance at scale. The divergence lies in the technology layer. India's decision to keep retail off-DLT is the most pragmatic for a country expecting hundreds of millions of users — DLT throughput constraints are real, not theoretical. Jamaica's anti-blockchain approach is the most architecturally distinctive: DSC3 treats tokens as bearer instruments, which eliminates the central bank's ability to see transaction participants. For Pakistan, the choice of Hyperledger Iroha (a permissioned DLT) commits SBP to a technology that has not yet been proven at the transaction volumes Pakistan's economy would demand. The absence of a published architecture document is a notable gap. The first version said the project "entered pilot in September 2025"; I could not confirm that the pilot has started (checked 17 November 2026).</div>
+    <div class="commentary-body">Every pilot in this comparison adopted a two-tier model, confirming the BIS finding that no central bank has pursued direct retail issuance at scale. The divergence lies in the technology layer. India's decision to keep retail off-DLT is the most pragmatic for a country expecting hundreds of millions of users. DLT throughput constraints are real, not theoretical. Jamaica's anti-blockchain approach is the most architecturally distinctive: DSC3 treats tokens as bearer instruments, which eliminates the central bank's ability to see transaction participants. For Pakistan, the choice of Hyperledger Iroha (a permissioned DLT) commits SBP to a technology that has not yet been proven at the transaction volumes Pakistan's economy would demand. The absence of a published architecture document is a notable gap. The first version said the project "entered pilot in September 2025"; I could not confirm that the pilot has started (checked 17 November 2026).</div>
   </div>
 </div>
 
@@ -691,7 +691,7 @@
       <strong>Commentary</strong>
       <span class="commentary-preview">Privacy design is the sharpest differentiator...</span>
     </div>
-    <div class="commentary-body">Privacy design is the sharpest differentiator in this comparison, and it correlates with adoption outcomes. Nigeria's full-surveillance model contributed directly to adoption failure: IMF and academic sources both identify privacy concerns as a major barrier. Jamaica's protocol-level privacy (BOJ cannot see participants) is the strongest civil liberties approach, though it raises AML enforcement questions. India's threshold-based anonymity is the most balanced for an emerging market context — small daily transactions stay private, while large flows remain auditable. For Pakistan, where Karandaaz K-FIS 2024 shows only 9% of financially excluded adults trust banks, the privacy model is not a technical detail but a make-or-break adoption factor. No privacy architecture has been published for a pilot that was announced in 2025 and whose start I could not confirm. Citizens with low institutional trust will not adopt a system whose surveillance capabilities are undefined.</div>
+    <div class="commentary-body">Privacy design is the sharpest differentiator in this comparison, and it correlates with adoption outcomes. Nigeria's full-surveillance model contributed directly to adoption failure: IMF and academic sources both identify privacy concerns as a major barrier. Jamaica's protocol-level privacy (BOJ cannot see participants) is the strongest civil liberties approach, though it raises AML enforcement questions. India's threshold-based anonymity is the most balanced for an emerging market context. Small daily transactions stay private, while large flows remain auditable. For Pakistan, where Karandaaz K-FIS 2024 shows only 9% of financially excluded adults trust banks, the privacy model is not a technical detail but a make-or-break adoption factor. No privacy architecture has been published for a pilot that was announced in 2025 and whose start I could not confirm. Citizens with low institutional trust will not adopt a system whose surveillance capabilities are undefined.</div>
   </div>
 </div>
 
@@ -712,7 +712,7 @@
       <tr data-cbdc="eNaira">
         <td class="cbdc-name">eNaira</td>
         <td><span class="tag tag-amber">Partial (USSD)</span></td>
-        <td>USSD code *997# enables feature phone access without internet. Not true offline — requires cellular signal.<sup data-fn="17">17<span class="fn-tooltip">Nairametrics, "Nigerians Can Now Use eNaira Without Internet," August 2022.</span></sup></td>
+        <td>USSD code *997# enables feature phone access without internet. Not true offline: it requires a cellular signal.<sup data-fn="17">17<span class="fn-tooltip">Nairametrics, "Nigerians Can Now Use eNaira Without Internet," August 2022.</span></sup></td>
         <td>Same tier transaction limits apply. Reports indicate USSD code was non-functional for some users.<sup data-fn="14">14<span class="fn-tooltip">The Conversation, "eNaira: Nigeria's Digital Currency Has Had a Slow Start," 2023.</span></sup></td>
       </tr>
       <tr data-cbdc="Sand Dollar">
@@ -725,19 +725,19 @@
         <td class="cbdc-name">e-CNY</td>
         <td><span class="tag tag-amber">Limited Evidence</span></td>
         <td>Not extensively documented in available BIS survey or PBOC publications. NFC-based hardware wallets have been demonstrated in controlled settings.<sup data-fn="5">5<span class="fn-tooltip">BIS Papers No. 115.</span></sup></td>
-        <td><span class="confidence-note">Low confidence — offline capability not confirmed for production use</span></td>
+        <td><span class="confidence-note">Low confidence: offline capability not confirmed for production use</span></td>
       </tr>
       <tr data-cbdc="Digital Rupee India">
         <td class="cbdc-name">Digital Rupee India</td>
         <td><span class="tag tag-amber">Referenced, Not Confirmed</span></td>
         <td>RBI has mentioned offline capability in feature announcements, but implementation details and mechanism remain undisclosed.<sup data-fn="7">7<span class="fn-tooltip">Reserve Bank of India, CBDC Pilot Documentation.</span></sup></td>
-        <td><span class="confidence-note">Low confidence — feature mentioned but not operationally verified</span></td>
+        <td><span class="confidence-note">Low confidence: feature mentioned but not operationally verified</span></td>
       </tr>
       <tr data-cbdc="JAM-DEX">
         <td class="cbdc-name">JAM-DEX</td>
         <td><span class="tag tag-red">Not Confirmed</span></td>
         <td>No offline transaction capability documented in available sources. Mobile wallet operation assumed to require connectivity.<sup data-fn="9">9<span class="fn-tooltip">Kansas City Fed, Caribbean CBDCs.</span></sup></td>
-        <td><span class="confidence-note">Low confidence — absence of evidence, not evidence of absence</span></td>
+        <td><span class="confidence-note">Low confidence: absence of evidence, not evidence of absence</span></td>
       </tr>
       <tr data-cbdc="Digital Rupee Pakistan">
         <td class="cbdc-name">Digital Rupee Pakistan</td>
@@ -754,7 +754,7 @@
       <strong>Commentary</strong>
       <span class="commentary-preview">Offline capability is the most underdeveloped dimension...</span>
     </div>
-    <div class="commentary-body">Offline capability is the most underdeveloped dimension across all six CBDCs, which is striking given that every country in this comparison has populations with intermittent connectivity. Only the Sand Dollar has a documented, production-ready offline mechanism — and it was designed that way because Bahamian islands routinely lose connectivity during hurricane season. This is not coincidence but necessity driving design. For Pakistan, where the PTA reported 81% 3G and 4G coverage (2024-25, not re-checked) and 73% of adults had no account in 2024<sup data-fn="31">31<span class="fn-tooltip">World Bank, Global Findex 2025, Table B.1, p. 298.</span></sup>, offline capability looks like a precondition for inclusion, not an extra. Soramitsu's claim of offline features needs to be backed by a published mechanism and tested against Pakistan's specific connectivity constraints: not just "no internet" but "2G-only areas with intermittent signal and power outages."</div>
+    <div class="commentary-body">Offline capability is the most underdeveloped dimension across all six CBDCs, which is striking given that every country in this comparison has populations with intermittent connectivity. The Sand Dollar has the clearest documented offline mechanism here, and it was designed that way because Bahamian islands routinely lose connectivity during hurricane season. This is not coincidence but necessity driving design. For Pakistan, where the PTA reported 81% 3G and 4G coverage (2024-25, not re-checked) and 73% of adults had no account in 2024<sup data-fn="31">31<span class="fn-tooltip">World Bank, Global Findex 2025, Table B.1, p. 298.</span></sup>, offline capability looks like a precondition for inclusion, not an extra. Soramitsu's claim of offline features needs to be backed by a published mechanism and tested against Pakistan's specific connectivity constraints: not just "no internet" but "2G-only areas with intermittent signal and power outages."</div>
   </div>
 </div>
 
@@ -774,9 +774,9 @@
     <tbody>
       <tr data-cbdc="eNaira">
         <td class="cbdc-name">eNaira</td>
-        <td><span class="tag tag-green">Tiered KYC</span> Tier 0 requires only phone number — designed to bypass Nigeria's NIN verification bottleneck for unbanked populations.<sup data-fn="1">1<span class="fn-tooltip">BIS Papers No. 128.</span></sup></td>
+        <td><span class="tag tag-green">Tiered KYC</span> Tier 0 requires only phone number, designed to bypass Nigeria's NIN verification bottleneck for unbanked populations.<sup data-fn="1">1<span class="fn-tooltip">BIS Papers No. 128.</span></sup></td>
         <td>38M unbanked Nigerians. Agent banking model through licensed PSPs. USSD access for feature phone users.<sup data-fn="1,2">1,2<span class="fn-tooltip">BIS Papers No. 128; BIS CGIDE Report.</span></sup></td>
-        <td><span class="tag tag-red">Failed</span> About 98.5% of wallets unused in any given week (IMF WP/23/104, as reported). Tier 0 was bypassed in practice — most users required NIN/BVN anyway. Agent network insufficient.<sup data-fn="18">18<span class="fn-tooltip">IMF Working Paper WP/23/104, "Nigeria's eNaira, One Year After," Jookyung Ree, 16 May 2023. Summary page accessed 17 November 2026.</span></sup></td>
+        <td><span class="tag tag-red">Failed</span> About 98.5% of wallets unused in any given week (IMF WP/23/104, as reported). Tier 0 was bypassed in practice. Most users required NIN/BVN anyway. Agent network insufficient.<sup data-fn="18">18<span class="fn-tooltip">IMF Working Paper WP/23/104, "Nigeria's eNaira, One Year After," Jookyung Ree, 16 May 2023. Summary page accessed 17 November 2026.</span></sup></td>
       </tr>
       <tr data-cbdc="Sand Dollar">
         <td class="cbdc-name">Sand Dollar</td>
@@ -792,15 +792,15 @@
       </tr>
       <tr data-cbdc="Digital Rupee India">
         <td class="cbdc-name">Digital Rupee India</td>
-        <td><span class="tag tag-green">UPI Integration</span> Programmable transfers for welfare (Subhadra Yojana: Rs 10K/year to women). Available through Google Pay, PhonePe, Amazon Pay — existing apps, not new onboarding.<sup data-fn="7,21">7,21<span class="fn-tooltip">RBI Documentation; TradingView/Invezz, 2025.</span></sup></td>
+        <td><span class="tag tag-green">UPI Integration</span> Programmable transfers for welfare (Subhadra Yojana: Rs 10K/year to women). Available through Google Pay, PhonePe, Amazon Pay. Existing apps, not new onboarding.<sup data-fn="7,21">7,21<span class="fn-tooltip">RBI Documentation; TradingView/Invezz, 2025.</span></sup></td>
         <td>190M unbanked Indians. Welfare recipients via programmable disbursement. Merchant integration through existing payment rails.<sup data-fn="7">7<span class="fn-tooltip">Reserve Bank of India.</span></sup></td>
-        <td><span class="tag tag-green">Growing</span> Retail e-rupee in circulation fell about 24% in FY 2025-26, to Rs 771.66 crore at 31 March 2026 from Rs 1,016.46 crore a year earlier (RBI Annual Report 2025-26, as reported).<sup data-fn="26">26<span class="fn-tooltip">Business Standard, 29 May 2026.</span></sup> The March 2026 version cited 6M users, 334% growth in FY25 and a 1M daily peak; not re-checked. Integration with familiar apps is a key differentiator.<sup data-fn="21">21<span class="fn-tooltip">TradingView/Invezz, "India's e-Rupee Circulation Jumps," 2025.</span></sup></td>
+        <td><span class="tag tag-amber">Declining</span> Retail e-rupee in circulation fell about 24% in FY 2025-26, to Rs 771.66 crore at 31 March 2026 from Rs 1,016.46 crore a year earlier (RBI Annual Report 2025-26, as reported).<sup data-fn="26">26<span class="fn-tooltip">Business Standard, 29 May 2026.</span></sup> The March 2026 version cited 6M users, 334% growth in FY25 and a 1M daily peak; not re-checked. Integration with familiar apps is a key differentiator.<sup data-fn="21">21<span class="fn-tooltip">TradingView/Invezz, "India's e-Rupee Circulation Jumps," 2025.</span></sup></td>
       </tr>
       <tr data-cbdc="JAM-DEX">
         <td class="cbdc-name">JAM-DEX</td>
         <td><span class="tag tag-green">Minimal Barrier</span> No bank account required. No payment fees. True P2P transfer without intermediary. Minimal KYC: name, address, taxpayer ID, photo ID.<sup data-fn="9">9<span class="fn-tooltip">Kansas City Fed, Caribbean CBDCs.</span></sup></td>
         <td>~17% unbanked Jamaicans. Focus on removing barriers to entry rather than providing incentives.<sup data-fn="9,10">9,10<span class="fn-tooltip">Kansas City Fed; eCurrency documentation.</span></sup></td>
-        <td><span class="tag tag-amber">Slow</span> ~260K accounts. Single wallet provider (LYNK) until August 2025. Merchant POS integration remains the bottleneck — governor stated breakthrough depends on POS conversion.<sup data-fn="22">22<span class="fn-tooltip">Ledger Insights, "Jamaica CBDC: Government POS Upgrades," 2025.</span></sup></td>
+        <td><span class="tag tag-amber">Slow</span> ~260K accounts. Single wallet provider (LYNK) until August 2025. Merchant POS integration remains the bottleneck; the governor stated breakthrough depends on POS conversion.<sup data-fn="22">22<span class="fn-tooltip">Ledger Insights, "Jamaica CBDC: Government POS Upgrades," 2025.</span></sup></td>
       </tr>
       <tr data-cbdc="Digital Rupee Pakistan">
         <td class="cbdc-name">Digital Rupee Pakistan</td>
@@ -817,7 +817,7 @@
       <strong>Commentary</strong>
       <span class="commentary-preview">India's approach is the standout for inclusion...</span>
     </div>
-    <div class="commentary-body">India's approach is the standout for inclusion. Rather than building a new onboarding path (which Nigeria tried and failed at), RBI embedded the Digital Rupee into apps people already use — Google Pay, PhonePe, Amazon Pay. This eliminated the single largest friction point: getting users to download and learn a new application. The eNaira's Tier 0 was theoretically sound but operationally hollow — the NIN verification system it was supposed to bypass was still required in practice, and the agent network never materialized at scale. For Pakistan, the RAAST integration strategy mirrors India's approach, which is promising. But the K-FIS 2024 data reveals the deeper problem: with only 14% of women financially included and only 9% of excluded adults saying they trust banks<sup data-fn="32">32<span class="fn-tooltip">Mettis Global report of Karandaaz K-FIS 2024, 18 Jun 2025.</span></sup>, the inclusion mechanism must address trust and gender access, not just reduce KYC friction. Branchless banking apps already have 99.1 million registered users<sup data-fn="30">30<span class="fn-tooltip">SBP Payment Systems Review FY26, p. 9.</span></sup>, so the Digital Rupee needs to explain what it offers that these existing services do not.</div>
+    <div class="commentary-body">India's approach is the standout for inclusion. Rather than building a new onboarding path (which Nigeria tried and failed at), RBI embedded the Digital Rupee into apps people already use, such as Google Pay, PhonePe and Amazon Pay. This eliminated the single largest friction point: getting users to download and learn a new application. The eNaira's Tier 0 was theoretically sound but operationally hollow: the NIN verification system it was supposed to bypass was still required in practice, and the agent network never materialized at scale. For Pakistan, the RAAST integration strategy mirrors India's approach, which is promising. But the K-FIS 2024 data reveals the deeper problem: with only 14% of women financially included and trust in banks and mobile money at 52% to 63% among excluded adults, against over 90% among the included<sup data-fn="32">32<span class="fn-tooltip">Karandaaz, K-FIS 2024 narrative report, pp. 7 and 27.</span></sup>, the inclusion mechanism must address trust and gender access, not just reduce KYC friction. Branchless banking apps already have 99.1 million registered users<sup data-fn="30">30<span class="fn-tooltip">SBP Payment Systems Review FY26, p. 9.</span></sup>, so the Digital Rupee needs to explain what it offers that these existing services do not.</div>
   </div>
 </div>
 
@@ -843,7 +843,7 @@
       </tr>
       <tr data-cbdc="Sand Dollar">
         <td class="cbdc-name">Sand Dollar</td>
-        <td>ACH integration with banking system — but AFIs have not fully implemented it in proprietary wallets.<sup data-fn="19">19<span class="fn-tooltip">Central Bank of the Bahamas; Tribune 242.</span></sup></td>
+        <td>ACH integration with banking system, but AFIs have not fully implemented it in proprietary wallets.<sup data-fn="19">19<span class="fn-tooltip">Central Bank of the Bahamas; Tribune 242.</span></sup></td>
         <td><span class="tag tag-red">Domestic Only</span> Cross-border functionality under exploration; not live.<sup data-fn="19">19<span class="fn-tooltip">Central Bank of the Bahamas; Tribune 242.</span></sup></td>
         <td>No published standards alignment.<sup data-fn="19">19<span class="fn-tooltip">Central Bank of the Bahamas; Tribune 242.</span></sup></td>
       </tr>
@@ -880,7 +880,7 @@
       <strong>Commentary</strong>
       <span class="commentary-preview">China's interoperability lead is commanding...</span>
     </div>
-    <div class="commentary-body">China's interoperability lead is commanding. Project mBridge has processed over $55 billion and involves central banks from four countries — no other CBDC in this comparison has anything close to production cross-border capability. India's UPI-PayNow linkage with Singapore is the second most advanced, and it builds on proven domestic rails. The contrast with Nigeria and Jamaica is instructive: both launched CBDCs with no interoperability plan, and merchant integration became their binding constraint. For Pakistan, the remittance corridor opportunity is real (formal workers' remittances were US$41.6 billion in FY26<sup data-fn="33">33<span class="fn-tooltip">SBP press release, 9 Jul 2026.</span></sup>), but SBP has not disclosed a cross-border protocol, partner countries, or standards alignment. RAAST integration for domestic use is the right foundation — 3.6 million merchants on Raast's merchant alias and about 4.7 billion Raast transactions from FY22 to FY26 (my calculation from Table A-15) mean the domestic rails exist.<sup data-fn="30">30<span class="fn-tooltip">SBP Payment Systems Review FY26, pp. 11 and 31.</span></sup> The question is whether SBP treats the Digital Rupee as a RAAST extension (pragmatic) or as a parallel system (likely to fail).</div>
+    <div class="commentary-body">China's interoperability lead is commanding. Project mBridge has processed over $55 billion and involves central banks from four countries. No other CBDC in this comparison has anything close to production cross-border capability. India's UPI-PayNow linkage with Singapore is the second most advanced, and it builds on proven domestic rails. The contrast with Nigeria and Jamaica is instructive: both launched CBDCs with no interoperability plan, and merchant integration became their binding constraint. For Pakistan, the remittance corridor opportunity is real (formal workers' remittances were US$41.6 billion in FY26<sup data-fn="33">33<span class="fn-tooltip">SBP press release, 9 Jul 2026.</span></sup>), but SBP has not disclosed a cross-border protocol, partner countries, or standards alignment. RAAST integration for domestic use is the right foundation, since 3.6 million merchants on Raast's merchant alias and about 4.7 billion Raast transactions from FY22 to FY26 (my calculation from Table A-15) mean the domestic rails exist.<sup data-fn="30">30<span class="fn-tooltip">SBP Payment Systems Review FY26, pp. 11 and 31.</span></sup> The question is whether SBP treats the Digital Rupee as a RAAST extension (pragmatic) or as a parallel system (likely to fail).</div>
   </div>
 </div>
 
@@ -895,8 +895,8 @@
       <span class="lesson-summary">Tiered KYC model &bull; Surveillance adoption risk</span>
     </div>
     <div class="lesson-body"><div class="lesson-body-inner">
-    <p><span class="transfer">Transfer:</span> The tiered KYC model (Tier 0 with phone-only access) is the right framework for reaching the 73% of Pakistani adults without an account<sup data-fn="31">31<span class="fn-tooltip">World Bank, Global Findex 2025, p. 298.</span></sup>. But it must be operationally real, not architecturally theoretical. Nigeria designed Tier 0 to bypass NIN verification, then failed to enforce that bypass — users still encountered NIN requirements. SBP must guarantee that the lowest-tier wallet functions independently of NADRA verification bottlenecks from day one, with transaction limits calibrated to Pakistani daily wage levels (PKR 800-1,500).</p>
-    <p><span class="avoid">Avoid:</span> Launching with full central bank transaction visibility and no published privacy architecture. Privacy concerns are among the barriers cited for the eNaira, where about 98.5% of wallets were unused in any given week<sup data-fn="18,34">18,34<span class="fn-tooltip">IMF WP/23/104; Ledger Insights, 22 May 2023.</span></sup>. In a country where only 9% of excluded adults say they trust banks<sup data-fn="32">32<span class="fn-tooltip">Mettis Global report of K-FIS 2024.</span></sup>, repeating this model would be risky.</p>
+    <p><span class="transfer">Transfer:</span> The tiered KYC model (Tier 0 with phone-only access) is the right framework for reaching the 73% of Pakistani adults without an account<sup data-fn="31">31<span class="fn-tooltip">World Bank, Global Findex 2025, p. 298.</span></sup>. But it must be operationally real, not architecturally theoretical. Nigeria designed Tier 0 to bypass NIN verification, then failed to enforce that bypass. Users still encountered NIN requirements. SBP must guarantee that the lowest-tier wallet functions independently of NADRA verification bottlenecks from day one, with transaction limits calibrated to Pakistani daily wage levels (PKR 800-1,500).</p>
+    <p><span class="avoid">Avoid:</span> Launching with full central bank transaction visibility and no published privacy architecture. Privacy concerns are among the barriers cited for the eNaira, where about 98.5% of wallets were unused in any given week<sup data-fn="18,34">18,34<span class="fn-tooltip">IMF WP/23/104; Ledger Insights, 22 May 2023.</span></sup>. In a country where trust in banks and mobile money is much lower among excluded adults than among the included<sup data-fn="32">32<span class="fn-tooltip">Karandaaz, K-FIS 2024 narrative report, pp. 7 and 27.</span></sup>, repeating this model would be risky.</p>
     </div></div>
   </div>
 
@@ -907,7 +907,7 @@
       <span class="lesson-summary">Offline mechanism &bull; Bank integration failure</span>
     </div>
     <div class="lesson-body"><div class="lesson-body-inner">
-    <p><span class="transfer">Transfer:</span> The Sand Dollar's offline capability — pre-loaded value that reconciles on reconnection — is the only production-tested offline mechanism in this comparison. Pakistan's rural connectivity gaps and power outages make this feature important. SBP should study the Sand Dollar's ATM-to-wallet loading mechanism and adapt it to Pakistan's agent banking infrastructure, where 837,244 registered agents<sup data-fn="30">30<span class="fn-tooltip">SBP Payment Systems Review FY26, p. 9.</span></sup> could serve as offline loading points.</p>
+    <p><span class="transfer">Transfer:</span> The Sand Dollar's offline capability, prepaid value that reconciles on reconnection, is the clearest documented offline mechanism in this comparison (sources 4 and 19, not re-checked). Pakistan's rural connectivity gaps and power outages make this feature important. SBP should study the Sand Dollar's ATM-to-wallet loading mechanism and adapt it to Pakistan's agent banking infrastructure, where 837,244 registered agents<sup data-fn="30">30<span class="fn-tooltip">SBP Payment Systems Review FY26, p. 9.</span></sup> could serve as offline loading points.</p>
     <p><span class="avoid">Avoid:</span> Relying on a technology vendor (NZIA/Zynesis) without ensuring domestic bank buy-in. The Sand Dollar's AFIs never fully implemented ACH integration in their wallets, creating a fragmented user experience. SBP must secure binding commitments from JazzCash and Easypaisa before pilot expansion, not after.</p>
     </div></div>
   </div>
@@ -919,8 +919,8 @@
       <span class="lesson-summary">Cross-border via mBridge &bull; Vanity wallet metrics</span>
     </div>
     <div class="lesson-body"><div class="lesson-body-inner">
-    <p><span class="transfer">Transfer:</span> China's cross-border interoperability through Project mBridge demonstrates that CBDC remittance corridors are technically feasible at scale ($55.49B processed). Pakistan receives $30B+ in annual remittances — a CBDC that reduces corridor costs by even 10% would generate measurable economic value. SBP should seek mBridge observer status or develop a bilateral CBDC corridor with the UAE (Pakistan's largest remittance source) early in the pilot phase.</p>
-    <p><span class="avoid">Avoid:</span> Generating wallet numbers through promotional schemes without organic demand. China's 230 million wallets represent 0.2% of payment volume — a vanity metric that masks weak actual adoption. SBP should measure active monthly transacting users, not total wallet downloads.</p>
+    <p><span class="transfer">Transfer:</span> China's cross-border interoperability through Project mBridge demonstrates that CBDC remittance corridors are technically feasible at scale ($55.49B processed). Pakistan received US$41.6 billion in workers' remittances in FY26 (source 33). A CBDC that reduces corridor costs by even 10% would generate measurable economic value. SBP should seek mBridge observer status or develop a bilateral CBDC corridor with the UAE (Pakistan's largest remittance source) early in the pilot phase.</p>
+    <p><span class="avoid">Avoid:</span> Generating wallet numbers through promotional schemes without organic demand. China's 230 million wallets represent 0.2% of payment volume. A vanity metric that masks weak actual adoption. SBP should measure active monthly transacting users, not total wallet downloads.</p>
     </div></div>
   </div>
 
@@ -931,7 +931,7 @@
       <span class="lesson-summary">Embed in existing apps &bull; Defer wholesale CBDC</span>
     </div>
     <div class="lesson-body"><div class="lesson-body-inner">
-    <p><span class="transfer">Transfer:</span> India's decision to distribute the Digital Rupee through existing apps (Google Pay, PhonePe, Amazon Pay) rather than requiring a separate CBDC app is the single most important design lesson in this comparison. It eliminated the onboarding cliff that destroyed eNaira adoption. Pakistan has a comparable opportunity: JazzCash (48M accounts) and Easypaisa (35M accounts) already have installed user bases. Embedding the Digital Rupee as a feature within these apps — not as a competing product — is the highest-probability path to adoption.</p>
+    <p><span class="transfer">Transfer:</span> India's decision to distribute the Digital Rupee through existing apps (Google Pay, PhonePe, Amazon Pay) rather than requiring a separate CBDC app is the single most important design lesson in this comparison. It eliminated the onboarding cliff that destroyed eNaira adoption. Pakistan has a comparable opportunity: JazzCash (48M accounts) and Easypaisa (35M accounts) already have installed user bases. Embedding the Digital Rupee as a feature within these apps, not as a competing product, is the highest-probability path to adoption.</p>
     <p><span class="avoid">Avoid:</span> RBI's wholesale CBDC underperformance (only Rs 0.8M in circulation despite the government securities use case). Pakistan should prioritize retail adoption and defer wholesale experimentation until the retail product has traction.</p>
     </div></div>
   </div>
@@ -955,16 +955,16 @@
   <h3>Sources</h3>
   <p style="font-size:0.8rem;">Last updated: November 2026. Entries 1 to 25 come from the March 2026 version and are marked where not re-checked; entries 26 to 34 were read on 17 November 2026.</p>
   <ol>
-    <li id="fn-1">BIS Papers No. 128 — Central Bank Digital Currencies in Africa. Bank for International Settlements, 2023. <a href="https://www.bis.org/publ/bppdf/bispap128.pdf">bis.org/publ/bppdf/bispap128.pdf</a> Read for the March 2026 version; not re-checked in November 2026.</li>
-    <li id="fn-2">BIS CGIDE Report (othp89) — Report on CBDC Design and Interoperability. <a href="https://www.bis.org/publ/othp89.pdf">bis.org/publ/othp89.pdf</a> Read for the March 2026 version; not re-checked in November 2026.</li>
-    <li id="fn-3">BIS Papers No. 147 — Embracing Diversity, Advancing Together: Results of the 2023 BIS Survey on CBDCs. <a href="https://www.bis.org/publ/bppdf/bispap147.pdf">bis.org/publ/bppdf/bispap147.pdf</a> Read for the March 2026 version; not re-checked in November 2026.</li>
+    <li id="fn-1">BIS Papers No. 128: Central Bank Digital Currencies in Africa. Bank for International Settlements, 2023. <a href="https://www.bis.org/publ/bppdf/bispap128.pdf">bis.org/publ/bppdf/bispap128.pdf</a> Read for the March 2026 version; not re-checked in November 2026.</li>
+    <li id="fn-2">BIS CGIDE Report (othp89): Report on CBDC Design and Interoperability. <a href="https://www.bis.org/publ/othp89.pdf">bis.org/publ/othp89.pdf</a> Read for the March 2026 version; not re-checked in November 2026.</li>
+    <li id="fn-3">BIS Papers No. 147: Embracing Diversity, Advancing Together: Results of the 2023 BIS Survey on CBDCs. <a href="https://www.bis.org/publ/bppdf/bispap147.pdf">bis.org/publ/bppdf/bispap147.pdf</a> Read for the March 2026 version; not re-checked in November 2026.</li>
     <li id="fn-4">OMFIF, "Three Lessons from Project Sand Dollar," September 2020. <a href="https://www.omfif.org/2020/09/three-lessons-from-project-sand-dollar/">omfif.org</a> Read for the March 2026 version; not re-checked in November 2026.</li>
-    <li id="fn-5">BIS Papers No. 115 — Multi-CBDC Arrangements and the Future of Cross-Border Payments. <a href="https://www.bis.org/publ/bppdf/bispap115.pdf">bis.org/publ/bppdf/bispap115.pdf</a> Read for the March 2026 version; not re-checked in November 2026.</li>
+    <li id="fn-5">BIS Papers No. 115: Multi-CBDC Arrangements and the Future of Cross-Border Payments. <a href="https://www.bis.org/publ/bppdf/bispap115.pdf">bis.org/publ/bppdf/bispap115.pdf</a> Read for the March 2026 version; not re-checked in November 2026.</li>
     <li id="fn-6">Yahoo Finance, "China's Digital Yuan to Become Interest-Bearing in 2026 Overhaul," December 2025. <a href="https://finance.yahoo.com/news/china-digital-yuan-become-interest-114013815.html">finance.yahoo.com</a> Read for the March 2026 version; not re-checked in November 2026.</li>
     <li id="fn-7">Reserve Bank of India, CBDC Pilot Documentation. <a href="https://www.reserve-bank-india.org/cbdc">reserve-bank-india.org/cbdc</a> Read for the March 2026 version; not re-checked in November 2026.</li>
     <li id="fn-8">FTI Consulting, "Central Bank Digital Currencies: India's Future of Money or a Failing Experiment?" <a href="https://www.fticonsulting.com/insights/articles/central-bank-digital-currencies-india-future-money-failing-experiment">fticonsulting.com</a> Read for the March 2026 version; not re-checked in November 2026.</li>
     <li id="fn-9">Federal Reserve Bank of Kansas City, "Observations from the Retail CBDCs of the Caribbean." <a href="https://www.kansascityfed.org/research/payments-system-research-briefings/observations-from-the-retail-cbdcs-of-the-caribbean/">kansascityfed.org</a> Read for the March 2026 version; not re-checked in November 2026.</li>
-    <li id="fn-10">eCurrency, "Digital Currency Initiative — DSC3 Quantum-Resistant Technology." <a href="https://www.ecurrency.net/post/digital-currency-initiative-ecurrency-s-dsc3-quantum-resistant-technology-aims-to-enhance-privacy-a">ecurrency.net</a> Read for the March 2026 version; not re-checked in November 2026.</li>
+    <li id="fn-10">eCurrency, "Digital Currency Initiative: DSC3 Quantum-Resistant Technology." <a href="https://www.ecurrency.net/post/digital-currency-initiative-ecurrency-s-dsc3-quantum-resistant-technology-aims-to-enhance-privacy-a">ecurrency.net</a> Read for the March 2026 version; not re-checked in November 2026.</li>
     <li id="fn-11">Pakistan Institute of Development Economics (PIDE), "Digital Rupee Set to Transform Pakistan's Financial Landscape." <a href="https://file.pide.org.pk/pdfpideinpress/pip-digital-rupee-set-to-transform-pakistans-financial-landscape.pdf">pide.org.pk</a> Read for the March 2026 version; not re-checked in November 2026.</li>
     <li id="fn-12">Profit Pakistan Today, "SBP Partners with Soramitsu to Pilot Digital Pakistani Rupee," August 2025. <a href="https://profit.pakistantoday.com.pk/2025/08/12/sbp-partners-with-soramitsu-to-pilot-digital-pakistani-rupee-in-2025/">profit.pakistantoday.com.pk</a> Read for the March 2026 version; not re-checked in November 2026.</li>
     <li id="fn-13">CBN, eNaira Regulatory Guidelines and Circular. <a href="https://www.cbn.gov.ng/Out/2021/FPRD/eNairaCircularAndGuidelines%20FINAL.pdf">cbn.gov.ng</a> Read for the March 2026 version; not re-checked in November 2026.</li>
@@ -986,7 +986,7 @@
     <li id="fn-29">The News on Sunday, "A year for digitalisation," 4 January 2026. <a href="https://www.thenews.pk/tns/detail/1390389-a-year-for-digitalisation">thenews.pk</a>. Accessed 17 November 2026. Secondary.</li>
     <li id="fn-30">State Bank of Pakistan, Annual Payment Systems Review FY 2025-26 (provisional), October 2026, pp. 9, 11, 31; it does not mention a CBDC pilot. <a href="https://www.sbp.org.pk/PS/PDF/Annual-Payment-Systems-Review-FY26.pdf">sbp.org.pk</a>. Accessed 17 November 2026. Primary.</li>
     <li id="fn-31">World Bank, The Global Findex Database 2025, Table B.1, p. 298. <a href="https://www.worldbank.org/en/publication/globalfindex">worldbank.org</a>. Accessed 17 November 2026. Primary.</li>
-    <li id="fn-32">Mettis Global, "Karandaaz releases K-FIS 2024 on financial inclusion trends," 18 June 2025. <a href="https://mettisglobal.news/Karandaaz-releases-KFIS-2024-on-financial-inclusion-trends-53170">mettisglobal.news</a>. Accessed 17 November 2026. Secondary.</li>
+    <li id="fn-32">Karandaaz Pakistan (Semiotics Consultants), "Karandaaz Financial Inclusion Survey (K-FIS), Narrative Report," survey year 2024, April 2025, pp. 7 and 27. Local PDF supplied by the owner; <a href="https://www.karandaaz.com.pk/research/publications/karandaaz-financial-inclusion-survey-k-fis-narrative-report">karandaaz.com.pk</a> (link not opened). Accessed 17 November 2026. Primary. Replaces a press report whose 9% trust figure is not in the survey report.</li>
     <li id="fn-33">State Bank of Pakistan, press release on workers' remittances, 9 July 2026. <a href="https://www.sbp.org.pk/assets/documents/press-release/PR-09-July-2026.pdf">sbp.org.pk</a>. Accessed 17 November 2026. Primary.</li>
     <li id="fn-34">Ledger Insights, report on IMF WP/23/104 (98.5% of eNaira wallets unused in any given week), 22 May 2023. <a href="https://www.ledgerinsights.com/imf-nigeria-slow-cbdc-adoption/">ledgerinsights.com</a>. Accessed 17 November 2026. Secondary.</li>
   </ol>

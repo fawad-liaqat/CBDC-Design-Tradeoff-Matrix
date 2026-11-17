@@ -14,11 +14,11 @@ This matrix captures those decisions systematically, making the underlying trade
 
 The matrix compares design decisions across six operational and pilot CBDC programs:
 
-- **eNaira** (Nigeria) — launched Oct 2021; focused on financial inclusion
-- **Sand Dollar** (Bahamas) — launched Oct 2020; geographic reach for island populations
-- **e-CNY** (China) — launched 2021; retail payment system integration at scale
-- **Digital Rupee India** (RBI) — launched Dec 2022; programmable payments and welfare integration
-- **JAM-DEX** (Jamaica) — launched Apr 2022; peer-to-peer without bank accounts
+- **eNaira** (Nigeria): launched Oct 2021; focused on financial inclusion
+- **Sand Dollar** (Bahamas): launched Oct 2020; geographic reach for island populations
+- **e-CNY** (China): launched 2021; retail payment system integration at scale
+- **Digital Rupee India** (RBI): launched Dec 2022; programmable payments and welfare integration
+- **JAM-DEX** (Jamaica): launched Apr 2022; peer-to-peer without bank accounts
 - **Digital Rupee Pakistan** (SBP): pilot announced in 2025 (Soramitsu reported as partner); live status unconfirmed as of 17 November 2026
 
 ## Table of Contents
@@ -199,10 +199,10 @@ These gaps reflect the reality that CBDC design is still evolving.
 
 ## Files in This Repository
 
-- **`cbdc_matrix.html`** — The interactive matrix. Open in any modern web browser to explore the data with filters, tabs, and navigation.
-- **`research_notes.md`** — Full data tables for each dimension with sources cited. Use this to verify specific claims or see the raw comparison data.
-- **`sources.md`** — Complete bibliography of sources used, organized by CBDC and dimension.
-- **`README.md`** — This file. Explains why the matrix exists, how it was built, and what it reveals.
+- **`cbdc_matrix.html`**: The interactive matrix. Open in any modern web browser to explore the data with filters, tabs, and navigation.
+- **`research_notes.md`**: Full data tables for each dimension with sources cited. Use this to verify specific claims or see the raw comparison data.
+- **`sources.md`**: Complete bibliography of sources used, organized by CBDC and dimension.
+- **`README.md`**: This file. Explains why the matrix exists, how it was built, and what it reveals.
 
 ## How to Interpret Confidence Levels
 
