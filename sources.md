@@ -1,3 +1,5 @@
+> Note (November 2026): March 2026 working file, kept for the record. Pakistan pilot status, India circulation and several Pakistan figures were corrected in index.html; see its Sources tab.
+
 # Project 03 — Full Citation Log with Confidence Levels
 ## CBDC Design Tradeoff Matrix
 ## Compiled: March 27, 2026

@@ -19,7 +19,7 @@ The matrix compares design decisions across six operational and pilot CBDC progr
 - **e-CNY** (China) — launched 2021; retail payment system integration at scale
 - **Digital Rupee India** (RBI) — launched Dec 2022; programmable payments and welfare integration
 - **JAM-DEX** (Jamaica) — launched Apr 2022; peer-to-peer without bank accounts
-- **Digital Rupee Pakistan** (SBP) — in pilot phase Sep 2025; planned remittance integration
+- **Digital Rupee Pakistan** (SBP): pilot announced in 2025 (Soramitsu reported as partner); live status unconfirmed as of 17 November 2026
 
 ## Table of Contents
 
@@ -141,10 +141,10 @@ This divergence reflects different policy priorities, not technical necessity.
 
 **3. Adoption Reality vs. Ambition**:
 
-- eNaira: 13M wallets; 98.5% dormancy
+- eNaira: about 98.5% of wallets unused in any given week (IMF WP/23/104, as reported by Ledger Insights, 22 May 2023)
 - Sand Dollar: 138K wallets; <1% of currency in circulation
 - e-CNY: 230M wallets; 0.2% of payment volume
-- India: 6M users; 334% year-over-year growth (but still small base)
+- India: retail e-rupee in circulation fell about 24% in FY 2025-26 to Rs 771.66 crore (RBI Annual Report 2025-26, as reported by Business Standard, 29 May 2026). The March 2026 figures (6M users, 334% growth in FY25) are not re-checked.
 
 High wallet counts do not translate to active use. Adoption is the hardest problem.
 
@@ -245,7 +245,7 @@ When reading the matrix, you'll see confidence tags. Understand what they mean:
 
 4. **Interpretation dependency**: Some design dimensions require interpretation of incomplete or ambiguous source material. See confidence levels and source citations.
 
-5. **Pakistan data is prospective**: Digital Rupee Pakistan is in pilot phase. The matrix reflects stated plans, not implemented features.
+5. **Pakistan data is prospective**: a pilot was announced in 2025, but I could not confirm that it is live (checked 17 November 2026; the SBP's FY26 payment systems review does not mention it). The matrix reflects stated plans, not implemented features.
 
 ## References & Sources
 
@@ -285,7 +285,7 @@ See `sources.md` for a complete bibliography. Key source categories:
 This matrix was created as a research tool to make CBDC design choices comparable and visible.
 
 - **Questions about the data?** See `research_notes.md` and `sources.md` for full citations.
-- **Spot an error?** The data reflects publicly available information as of March 2026. If you have updated information, submit it with sources.
+- **Spot an error?** The data reflects publicly available information as of March 2026, with the Pakistan status, India circulation and several Pakistan figures updated in November 2026. If you have updated information, submit it with sources.
 - **Want to add a dimension?** The matrix focuses on dimensions where choices are observable and consequential. New dimensions should fit that criterion.
 
 ---
@@ -293,7 +293,9 @@ This matrix was created as a research tool to make CBDC design choices comparabl
 **To use this matrix effectively:**
 
 1. Read this README to understand why each dimension matters
-2. Open `cbdc_matrix.html` to explore the interactive data
+2. Open `index.html` to explore the interactive data
 3. Reference `research_notes.md` for raw data and sources
 4. Check confidence levels before drawing conclusions
 5. Remember: This is a snapshot of rapidly evolving systems
+
+Last updated: November 2026. The interactive page's Sources tab is the current source list (entries 26 to 34 added in November 2026). `sources.md` and `research_notes.md` are the March 2026 working files and are not updated.
